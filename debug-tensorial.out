@@ -1,0 +1,3179 @@
+ DBCSR| CPU Multiplication driver                                           XSMM (U)
+ DBCSR| Multrec recursion limit                                              512 (U)
+ DBCSR| Multiplication stack size                                           1000 (D)
+ DBCSR| Maximum elements for images                                    UNLIMITED (U)
+ DBCSR| Multiplicative factor virtual images                                   1 (U)
+ DBCSR| Use multiplication densification                                       T (D)
+ DBCSR| Multiplication size stacks                                             3 (U)
+ DBCSR| Use memory pool for CPU allocation                                     F (U)
+ DBCSR| Number of 3D layers                                               SINGLE (U)
+ DBCSR| Use MPI memory allocation                                              F (U)
+ DBCSR| Use RMA algorithm                                                      F (U)
+ DBCSR| Use Communication thread                                               T (U)
+ DBCSR| Communication thread load                                             75 (D)
+ DBCSR| MPI: My process id                                                     0
+ DBCSR| MPI: Number of processes                                               6
+ DBCSR| OMP: Current number of threads                                         4
+ DBCSR| OMP: Max number of threads                                             4
+ DBCSR| Split modifier for TAS multiplication algorithm                  1.0E+00 (U)
+
+
+  **** **** ******  **  PROGRAM STARTED AT               2026-12-05 04:21:33.134
+ ***** ** ***  *** **   PROGRAM STARTED ON                                 linux
+ **    ****   ******    PROGRAM STARTED BY                                  root
+ ***** **    ** ** **   PROGRAM PROCESS ID                                640312
+  **** **  *******  **  PROGRAM STARTED IN       /root/CP2K/test/NiO-AFMII-4atom
+
+ CP2K| version string:                 CP2K version 2026.2 (Development Version)
+ CP2K| source code revision number:                                      unknown
+ CP2K| cp2kflags: omp libint fftw3 libxc libxc_gpu elpa parallel scalapack mpi_f
+ CP2K|            08 cosma libxs libxsmm spglib mkl libdftd4 s_dftd3 mctc-lib tb
+ CP2K|            blite libvori libbqb hdf5 trexio libwignernj
+ CP2K| is freely available from                            https://www.cp2k.org/
+ CP2K| Program compiled at                                   2026-12-05 01:36:06
+ CP2K| Program compiled on                                                 linux
+ CP2K| Program compiled with      GCC version 14.4.1 20260724 (Red Hat 14.4.1-5)
+ CP2K| Program compiled for                                               x86_64
+ CP2K| Program compiled in                          /opt/software/cp2k-dev/build
+ CP2K| Program executable           /opt/software/cp2k-dev/install/bin/cp2k.psmp
+ CP2K| Data directory path                           /opt/software/cp2k-dev/data
+ CP2K| Input file name                                       debug-tensorial.inp
+
+ GLOBAL| Force Environment number                                              1
+ GLOBAL| Basis set file name                                        BASIS_MOLOPT
+ GLOBAL| Potential file name                                           POTENTIAL
+ GLOBAL| MM Potential file name                                     MM_POTENTIAL
+ GLOBAL| Coordinate file name                                      __STD_INPUT__
+ GLOBAL| Method name                                                        CP2K
+ GLOBAL| Project name                                            debug-tensorial
+ GLOBAL| Run type                                                          DEBUG
+ GLOBAL| FFT library                                                     DEFAULT
+ GLOBAL| Diagonalization library                                            ELPA
+ GLOBAL| Cholesky decomposition library                                ScaLAPACK
+ GLOBAL| DGEMM library                                                      BLAS
+ GLOBAL| Minimum matrix order for ELPA usage                                  64
+ GLOBAL| Orthonormality check for eigenvectors                          DISABLED
+ GLOBAL| Matrix multiplication library                                     COSMA
+ GLOBAL| All-to-all communication in single precision                          F
+ GLOBAL| Grid backend                                                       AUTO
+ GLOBAL| Global print level                                                  LOW
+ GLOBAL| MPI I/O enabled                                                       T
+ GLOBAL| Total number of message passing processes                             6
+ GLOBAL| Number of distributed systems (nodes)                                 1
+ GLOBAL| Number of threads for this process                                    4
+ GLOBAL| This output is from process                                           0
+ GLOBAL| OpenMP stack size per thread (OMP_STACKSIZE)                      1000M
+ GLOBAL| CPU model name                             Intel(R) Core(TM) i9-14900HX
+ GLOBAL| CPUID                                                              1002
+
+ MEMORY| system memory details [Kb]
+ MEMORY|                        rank 0           min           max       average
+ MEMORY| MemTotal             32303804      32303804      32303804      32303804
+ MEMORY| MemFree              16111848      16111848      16111848      16111848
+ MEMORY| Buffers                845992        845992        845992        845992
+ MEMORY| Cached                8372720       8372720       8372720       8372720
+ MEMORY| Slab                   858952        858952        858952        858952
+ MEMORY| SReclaimable           557340        557340        557340        557340
+ MEMORY| MemLikelyFree        25206216      25206216      25206216      25206216
+
+ GLOBAL| FFT backend in use                                                 FFTW
+ GLOBAL| FFTW guru interface                                                   F
+
+ GENERATE|  Preliminary Number of Bonds generated:                             0
+ GENERATE|  Achieved consistency in connectivity generation.
+
+ *******************************************************************************
+ *******************************************************************************
+ **                                                                           **
+ **     #####                         ##              ##                      **
+ **    ##   ##            ##          ##              ##                      **
+ **   ##     ##                       ##            ######                    **
+ **   ##     ##  ##   ##  ##   #####  ##  ##   ####   ##    #####    #####    **
+ **   ##     ##  ##   ##  ##  ##      ## ##   ##      ##   ##   ##  ##   ##   **
+ **   ##  ## ##  ##   ##  ##  ##      ####     ###    ##   ######   ######    **
+ **    ##  ###   ##   ##  ##  ##      ## ##      ##   ##   ##       ##        **
+ **     #######   #####   ##   #####  ##  ##  ####    ##    #####   ##        **
+ **           ##                                                    ##        **
+ **                                                                           **
+ **                                                ... make the atoms dance   **
+ **                                                                           **
+ **            Copyright (C) by CP2K developers group (2000-2026)             **
+ **                      J. Chem. Phys. 152, 194103 (2020)                    **
+ **                                                                           **
+ *******************************************************************************
+
+
+ TOTAL NUMBERS AND MAXIMUM NUMBERS
+
+  Total number of            - Atomic kinds:                                   3
+                             - Atoms:                                          4
+                             - Shell sets:                                     4
+                             - Shells:                                        26
+                             - Primitive Cartesian functions:                 22
+                             - Cartesian basis functions:                     90
+                             - Spherical basis functions:                     78
+
+  Maximum angular momentum of- Orbital basis functions:                        3
+                             - Local part of the GTH pseudopotential:          2
+                             - Non-local part of the GTH pseudopotential:      3
+
+
+ SCF PARAMETERS         Density guess:                                    ATOMIC
+                        --------------------------------------------------------
+                        max_scf:                                             128
+                        max_scf_history:                                       0
+                        max_diis:                                              4
+                        --------------------------------------------------------
+                        eps_scf:                                        1.00E-06
+                        eps_scf_history:                                0.00E+00
+                        eps_diis:                                       1.00E-01
+                        eps_eigval:                                     1.00E-05
+                        --------------------------------------------------------
+                        level_shift [a.u.]:                             0.000000
+                        SCF update method:                                MIXING
+                        added MOs                                        10   10
+                        --------------------------------------------------------
+                        Mixing method:                            BROYDEN_MIXING
+                                                charge density mixing in g-space
+                        --------------------------------------------------------
+                        No outer SCF
+
+ Extrapolation method: initial_guess
+
+ Spin 1
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Spin 2
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Number of orbital functions:                                                 78
+ Number of independent orbital functions:                                     78
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 NoMix/Diag. 0.40E+00    0.4     0.94442173      -370.9832503559 -3.71E+02
+     2 Broy./Diag. 0.40E+00    0.6     0.21273843      -366.0710475667  4.91E+00
+     3 Broy./Diag. 0.40E+00    0.6     0.09328228      -370.5282156180 -4.46E+00
+     4 Broy./Diag. 0.40E+00    0.6     0.05220058      -370.4148933265  1.13E-01
+     5 Broy./Diag. 0.40E+00    0.6     0.02262718      -370.9878541711 -5.73E-01
+     6 Broy./Diag. 0.40E+00    0.6     0.00800655      -370.6446929956  3.43E-01
+     7 Broy./Diag. 0.40E+00    0.6     0.00307121      -370.5348702913  1.10E-01
+     8 Broy./Diag. 0.40E+00    0.6     0.00143163      -370.5772216677 -4.24E-02
+     9 Broy./Diag. 0.40E+00    0.6     0.00083367      -370.5776363716 -4.15E-04
+    10 Broy./Diag. 0.40E+00    0.6     0.00020508      -370.5664927341  1.11E-02
+    11 Broy./Diag. 0.40E+00    0.6     0.00008044      -370.5657849818  7.08E-04
+    12 Broy./Diag. 0.40E+00    0.6     0.00004220      -370.5673846009 -1.60E-03
+    13 Broy./Diag. 0.40E+00    0.6     0.00003849      -370.5674553986 -7.08E-05
+    14 Broy./Diag. 0.40E+00    0.6     0.00001100      -370.5673881923  6.72E-05
+    15 Broy./Diag. 0.40E+00    0.6     0.00000228      -370.5673820611  6.13E-06
+    16 Broy./Diag. 0.40E+00    0.6     0.00000060      -370.5673922228 -1.02E-05
+
+  *** SCF run converged in    16 steps ***
+
+
+  Electronic density on regular grids:        -47.9999999996        0.0000000004
+  Core density on regular grids:               48.0000000000       -0.0000000000
+  Total charge density on r-space grids:        0.0000000004
+  Total charge density g-space grids:           0.0000000004
+
+  Overlap energy of the core charge distribution:               0.00000000000000
+  Self energy of the core charge distribution:               -605.33077149934945
+  Core Hamiltonian energy:                                    170.38527621109759
+  Hartree energy:                                             105.34263467961321
+  Exchange-correlation energy:                                -41.03528714420558
+
+  DFT+U energy:                                                 0.07075553007045
+
+  Total energy:                                              -370.56739222277383
+
+  Integrated spin density:                                          0.0000000000
+  Integrated absolute spin density:                                 3.4864114486
+  Ideal and single determinant S**2 :                    0.000000       1.875052
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]           -370.567392693739805
+
+ STRESS| Analytical stress tensor [bar]
+ STRESS|                        x                   y                   z
+ STRESS|      x        1.54919100212E+05   6.87007258863E+03   4.20706202408E+03
+ STRESS|      y        6.87007258863E+03   1.34204993214E+05   1.26845215135E+03
+ STRESS|      z        4.20706202408E+03   1.26845215135E+03   1.32910334042E+05
+ STRESS| 1/3 Trace                                             1.40678142489E+05
+ STRESS| Determinant                                           2.75450332708E+15
+
+ STRESS| Eigenvectors and eigenvalues of the analytical stress tensor [bar]
+ STRESS|                        1                   2                   3
+ STRESS| Eigenvalues   1.32133546475E+05   1.32133602293E+05   1.57767278701E+05
+ STRESS|      x          -0.268581472435     -0.197419966686      0.942809285815
+ STRESS|      y           0.338545296990      0.896983514540      0.284266875541
+ STRESS|      z           0.901804343830     -0.395532465668      0.174077551831
+
+ **************************** NUMERICAL STRESS ********************************
+
+
+ Extrapolation method: GEXT_PROJ
+
+ Spin 1
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Spin 2
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Number of orbital functions:                                                 78
+ Number of independent orbital functions:                                     78
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 NoMix/Diag. 0.40E+00    0.4     0.00005668      -370.5674047382 -3.71E+02
+     2 Broy./Diag. 0.40E+00    0.6     0.00001896      -370.5666879365  7.17E-04
+     3 Broy./Diag. 0.40E+00    0.6     0.00001471      -370.5674346334 -7.47E-04
+     4 Broy./Diag. 0.40E+00    0.6     0.00001303      -370.5673797073  5.49E-05
+     5 Broy./Diag. 0.40E+00    0.6     0.00001434      -370.5674287991 -4.91E-05
+     6 Broy./Diag. 0.40E+00    0.6     0.00001548      -370.5674046688  2.41E-05
+     7 Broy./Diag. 0.40E+00    0.6     0.00001092      -370.5674022371  2.43E-06
+     8 Broy./Diag. 0.40E+00    0.6     0.00001669      -370.5674019509  2.86E-07
+     9 Broy./Diag. 0.40E+00    0.6     0.00000214      -370.5674044420 -2.49E-06
+    10 Broy./Diag. 0.40E+00    0.6     0.00000089      -370.5674048234 -3.81E-07
+
+  *** SCF run converged in    10 steps ***
+
+
+  Electronic density on regular grids:        -47.9999999996        0.0000000004
+  Core density on regular grids:               48.0000000000       -0.0000000000
+  Total charge density on r-space grids:        0.0000000004
+  Total charge density g-space grids:           0.0000000004
+
+  Overlap energy of the core charge distribution:               0.00000000000000
+  Self energy of the core charge distribution:               -605.33077149934945
+  Core Hamiltonian energy:                                    170.38480211060570
+  Hartree energy:                                             105.34296620797370
+  Exchange-correlation energy:                                -41.03514994952629
+
+  DFT+U energy:                                                 0.07074830688376
+
+  Total energy:                                              -370.56740482341252
+
+  Integrated spin density:                                         -0.0000000000
+  Integrated absolute spin density:                                 3.4864806117
+  Ideal and single determinant S**2 :                    0.000000       1.875090
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]           -370.567404768395761
+
+ Extrapolation method: GEXT_PROJ
+
+ Spin 1
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Spin 2
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Number of orbital functions:                                                 78
+ Number of independent orbital functions:                                     78
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 NoMix/Diag. 0.40E+00    0.4     0.00014149      -370.5673804558 -3.71E+02
+     2 Broy./Diag. 0.40E+00    0.6     0.00003471      -370.5677623556 -3.82E-04
+     3 Broy./Diag. 0.40E+00    0.6     0.00002868      -370.5673412490  4.21E-04
+     4 Broy./Diag. 0.40E+00    0.6     0.00002617      -370.5674066023 -6.54E-05
+     5 Broy./Diag. 0.40E+00    0.6     0.00001902      -370.5673534692  5.31E-05
+     6 Broy./Diag. 0.40E+00    0.6     0.00003630      -370.5673874076 -3.39E-05
+     7 Broy./Diag. 0.40E+00    0.6     0.00002104      -370.5673853161  2.09E-06
+     8 Broy./Diag. 0.40E+00    0.6     0.00002639      -370.5673824597  2.86E-06
+     9 Broy./Diag. 0.40E+00    0.6     0.00000277      -370.5673807021  1.76E-06
+    10 Broy./Diag. 0.40E+00    0.6     0.00000217      -370.5673805706  1.31E-07
+    11 Broy./Diag. 0.40E+00    0.6     0.00000043      -370.5673804845  8.61E-08
+
+  *** SCF run converged in    11 steps ***
+
+
+  Electronic density on regular grids:        -47.9999999996        0.0000000004
+  Core density on regular grids:               48.0000000000       -0.0000000000
+  Total charge density on r-space grids:        0.0000000004
+  Total charge density g-space grids:           0.0000000004
+
+  Overlap energy of the core charge distribution:               0.00000000000000
+  Self energy of the core charge distribution:               -605.33077149934945
+  Core Hamiltonian energy:                                    170.38575111337371
+  Hartree energy:                                             105.34230151747887
+  Exchange-correlation energy:                                -41.03542417486807
+
+  DFT+U energy:                                                 0.07076255884325
+
+  Total energy:                                              -370.56738048452172
+
+  Integrated spin density:                                          0.0000000000
+  Integrated absolute spin density:                                 3.4863425106
+  Ideal and single determinant S**2 :                    0.000000       1.875013
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]           -370.567380543563672
+
+ DEBUG|           E(xx + 0.0010)           E(xx - 0.0010)           f(numerical)
+ DEBUG|            -370.56740477            -370.56738054            -0.01211242
+
+ Extrapolation method: GEXT_PROJ
+
+ Spin 1
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Spin 2
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Number of orbital functions:                                                 78
+ Number of independent orbital functions:                                     78
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 NoMix/Diag. 0.40E+00    0.4     0.00005083      -370.5673933856 -3.71E+02
+     2 Broy./Diag. 0.40E+00    0.6     0.00002676      -370.5669663501  4.27E-04
+     3 Broy./Diag. 0.40E+00    0.6     0.00001947      -370.5674179460 -4.52E-04
+     4 Broy./Diag. 0.40E+00    0.6     0.00001266      -370.5673821261  3.58E-05
+     5 Broy./Diag. 0.40E+00    0.6     0.00001670      -370.5674147839 -3.27E-05
+     6 Broy./Diag. 0.40E+00    0.6     0.00001985      -370.5673898104  2.50E-05
+     7 Broy./Diag. 0.40E+00    0.6     0.00001059      -370.5673903530 -5.43E-07
+     8 Broy./Diag. 0.40E+00    0.6     0.00002162      -370.5673915051 -1.15E-06
+     9 Broy./Diag. 0.40E+00    0.6     0.00000303      -370.5673940575 -2.55E-06
+    10 Broy./Diag. 0.40E+00    0.6     0.00000276      -370.5673941165 -5.90E-08
+    11 Broy./Diag. 0.40E+00    0.6     0.00000110      -370.5673939013  2.15E-07
+    12 Broy./Diag. 0.40E+00    0.6     0.00000066      -370.5673937113  1.90E-07
+
+  *** SCF run converged in    12 steps ***
+
+
+  Electronic density on regular grids:        -47.9999999996        0.0000000004
+  Core density on regular grids:               48.0000000000       -0.0000000000
+  Total charge density on r-space grids:        0.0000000004
+  Total charge density g-space grids:           0.0000000004
+
+  Overlap energy of the core charge distribution:               0.00000000000000
+  Self energy of the core charge distribution:               -605.33077149934945
+  Core Hamiltonian energy:                                    170.38528055991401
+  Hartree energy:                                             105.34263052231007
+  Exchange-correlation energy:                                -41.03528862874158
+
+  DFT+U energy:                                                 0.07075533459832
+
+  Total energy:                                              -370.56739371126861
+
+  Integrated spin density:                                          0.0000000000
+  Integrated absolute spin density:                                 3.4864126906
+  Ideal and single determinant S**2 :                    0.000000       1.875052
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]           -370.567393410385364
+
+ Extrapolation method: GEXT_PROJ
+
+ Spin 1
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Spin 2
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Number of orbital functions:                                                 78
+ Number of independent orbital functions:                                     78
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 NoMix/Diag. 0.40E+00    0.4     0.00008237      -370.5673918674 -3.71E+02
+     2 Broy./Diag. 0.40E+00    0.6     0.00004415      -370.5673987290 -6.86E-06
+     3 Broy./Diag. 0.40E+00    0.6     0.00004896      -370.5673913004  7.43E-06
+     4 Broy./Diag. 0.40E+00    0.6     0.00005075      -370.5673955691 -4.27E-06
+     5 Broy./Diag. 0.40E+00    0.6     0.00003712      -370.5674188733 -2.33E-05
+     6 Broy./Diag. 0.40E+00    0.6     0.00002020      -370.5673828491  3.60E-05
+     7 Broy./Diag. 0.40E+00    0.6     0.00004170      -370.5673943149 -1.15E-05
+     8 Broy./Diag. 0.40E+00    0.6     0.00000627      -370.5673902484  4.07E-06
+     9 Broy./Diag. 0.40E+00    0.6     0.00000468      -370.5673931261 -2.88E-06
+    10 Broy./Diag. 0.40E+00    0.6     0.00000163      -370.5673920632  1.06E-06
+    11 Broy./Diag. 0.40E+00    0.6     0.00000045      -370.5673916510  4.12E-07
+
+  *** SCF run converged in    11 steps ***
+
+
+  Electronic density on regular grids:        -47.9999999996        0.0000000004
+  Core density on regular grids:               48.0000000000       -0.0000000000
+  Total charge density on r-space grids:        0.0000000004
+  Total charge density g-space grids:           0.0000000004
+
+  Overlap energy of the core charge distribution:               0.00000000000000
+  Self energy of the core charge distribution:               -605.33077149934945
+  Core Hamiltonian energy:                                    170.38527211777841
+  Hartree energy:                                             105.34263762946202
+  Exchange-correlation energy:                                -41.03528539829614
+
+  DFT+U energy:                                                 0.07075549938866
+
+  Total energy:                                              -370.56739165101646
+
+  Integrated spin density:                                         -0.0000000000
+  Integrated absolute spin density:                                 3.4864107618
+  Ideal and single determinant S**2 :                    0.000000       1.875051
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]           -370.567391939015977
+
+ DEBUG|           E(xy + 0.0010)           E(xy - 0.0010)           f(numerical)
+ DEBUG|            -370.56739341            -370.56739194            -0.00073568
+
+ Extrapolation method: GEXT_PROJ
+
+ Spin 1
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Spin 2
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Number of orbital functions:                                                 78
+ Number of independent orbital functions:                                     78
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 NoMix/Diag. 0.40E+00    0.4     0.00005729      -370.5673933875 -3.71E+02
+     2 Broy./Diag. 0.40E+00    0.6     0.00002288      -370.5669651842  4.28E-04
+     3 Broy./Diag. 0.40E+00    0.6     0.00001802      -370.5673972948 -4.32E-04
+     4 Broy./Diag. 0.40E+00    0.6     0.00001535      -370.5673740117  2.33E-05
+     5 Broy./Diag. 0.40E+00    0.6     0.00001701      -370.5674085813 -3.46E-05
+     6 Broy./Diag. 0.40E+00    0.6     0.00002474      -370.5673902254  1.84E-05
+     7 Broy./Diag. 0.40E+00    0.6     0.00001037      -370.5673929476 -2.72E-06
+     8 Broy./Diag. 0.40E+00    0.6     0.00001457      -370.5673936536 -7.06E-07
+     9 Broy./Diag. 0.40E+00    0.6     0.00000156      -370.5673935171  1.36E-07
+    10 Broy./Diag. 0.40E+00    0.6     0.00000111      -370.5673934808  3.63E-08
+    11 Broy./Diag. 0.40E+00    0.6     0.00000062      -370.5673935087 -2.79E-08
+
+  *** SCF run converged in    11 steps ***
+
+
+  Electronic density on regular grids:        -47.9999999996        0.0000000004
+  Core density on regular grids:               48.0000000000       -0.0000000000
+  Total charge density on r-space grids:        0.0000000004
+  Total charge density g-space grids:           0.0000000004
+
+  Overlap energy of the core charge distribution:               0.00000000000000
+  Self energy of the core charge distribution:               -605.33077149934945
+  Core Hamiltonian energy:                                    170.38528073083609
+  Hartree energy:                                             105.34263055903517
+  Exchange-correlation energy:                                -41.03528862746230
+
+  DFT+U energy:                                                 0.07075532821415
+
+  Total energy:                                              -370.56739350872635
+
+  Integrated spin density:                                         -0.0000000000
+  Integrated absolute spin density:                                 3.4864126405
+  Ideal and single determinant S**2 :                    0.000000       1.875052
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]           -370.567393410390309
+
+ Extrapolation method: GEXT_PROJ
+
+ Spin 1
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Spin 2
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Number of orbital functions:                                                 78
+ Number of independent orbital functions:                                     78
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 NoMix/Diag. 0.40E+00    0.4     0.00011463      -370.5673918674 -3.71E+02
+     2 Broy./Diag. 0.40E+00    0.6     0.00005476      -370.5673997262 -7.86E-06
+     3 Broy./Diag. 0.40E+00    0.6     0.00005261      -370.5673912328  8.49E-06
+     4 Broy./Diag. 0.40E+00    0.6     0.00005491      -370.5673955788 -4.35E-06
+     5 Broy./Diag. 0.40E+00    0.6     0.00003925      -370.5674208554 -2.53E-05
+     6 Broy./Diag. 0.40E+00    0.6     0.00002290      -370.5673830334  3.78E-05
+     7 Broy./Diag. 0.40E+00    0.6     0.00004480      -370.5673938080 -1.08E-05
+     8 Broy./Diag. 0.40E+00    0.6     0.00000670      -370.5673905587  3.25E-06
+     9 Broy./Diag. 0.40E+00    0.6     0.00000510      -370.5673929606 -2.40E-06
+    10 Broy./Diag. 0.40E+00    0.6     0.00000100      -370.5673918730  1.09E-06
+
+  *** SCF run converged in    10 steps ***
+
+
+  Electronic density on regular grids:        -47.9999999996        0.0000000004
+  Core density on regular grids:               48.0000000000       -0.0000000000
+  Total charge density on r-space grids:        0.0000000004
+  Total charge density g-space grids:           0.0000000004
+
+  Overlap energy of the core charge distribution:               0.00000000000000
+  Self energy of the core charge distribution:               -605.33077149934945
+  Core Hamiltonian energy:                                    170.38527192211745
+  Hartree energy:                                             105.34263760496728
+  Exchange-correlation energy:                                -41.03528540087943
+
+  DFT+U energy:                                                 0.07075550014155
+
+  Total energy:                                              -370.56739187300258
+
+  Integrated spin density:                                         -0.0000000000
+  Integrated absolute spin density:                                 3.4864107678
+  Ideal and single determinant S**2 :                    0.000000       1.875051
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]           -370.567391939010690
+
+ DEBUG|           E(xz + 0.0010)           E(xz - 0.0010)           f(numerical)
+ DEBUG|            -370.56739341            -370.56739194            -0.00073569
+
+ Extrapolation method: GEXT_PROJ
+
+ Spin 1
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Spin 2
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Number of orbital functions:                                                 78
+ Number of independent orbital functions:                                     78
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 NoMix/Diag. 0.40E+00    0.4     0.00007580      -370.5673756765 -3.71E+02
+     2 Broy./Diag. 0.40E+00    0.6     0.00004862      -370.5684448646 -1.07E-03
+     3 Broy./Diag. 0.40E+00    0.6     0.00003479      -370.5673281739  1.12E-03
+     4 Broy./Diag. 0.40E+00    0.6     0.00002692      -370.5674113493 -8.32E-05
+     5 Broy./Diag. 0.40E+00    0.7     0.00003421      -370.5673434590  6.79E-05
+     6 Broy./Diag. 0.40E+00    0.6     0.00002426      -370.5673785411 -3.51E-05
+     7 Broy./Diag. 0.40E+00    0.6     0.00001419      -370.5673796673 -1.13E-06
+     8 Broy./Diag. 0.40E+00    0.6     0.00002355      -370.5673787610  9.06E-07
+     9 Broy./Diag. 0.40E+00    0.6     0.00000459      -370.5673752012  3.56E-06
+    10 Broy./Diag. 0.40E+00    0.6     0.00000346      -370.5673747755  4.26E-07
+    11 Broy./Diag. 0.40E+00    0.6     0.00000186      -370.5673749791 -2.04E-07
+    12 Broy./Diag. 0.40E+00    0.6     0.00000062      -370.5673753666 -3.88E-07
+
+  *** SCF run converged in    12 steps ***
+
+
+  Electronic density on regular grids:        -47.9999999996        0.0000000004
+  Core density on regular grids:               48.0000000000       -0.0000000000
+  Total charge density on r-space grids:        0.0000000004
+  Total charge density g-space grids:           0.0000000004
+
+  Overlap energy of the core charge distribution:               0.00000000000000
+  Self energy of the core charge distribution:               -605.33077149934945
+  Core Hamiltonian energy:                                    170.38599994491543
+  Hartree energy:                                             105.34212683454678
+  Exchange-correlation energy:                                -41.03549662877930
+
+  DFT+U energy:                                                 0.07076598202179
+
+  Total energy:                                              -370.56737536664480
+
+  Integrated spin density:                                         -0.0000000000
+  Integrated absolute spin density:                                 3.4863089565
+  Ideal and single determinant S**2 :                    0.000000       1.874995
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]           -370.567375721796566
+
+ Extrapolation method: GEXT_PROJ
+
+ Spin 1
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Spin 2
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Number of orbital functions:                                                 78
+ Number of independent orbital functions:                                     78
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 NoMix/Diag. 0.40E+00    0.4     0.00006702      -370.5674095123 -3.71E+02
+     2 Broy./Diag. 0.40E+00    0.6     0.00006561      -370.5668448689  5.65E-04
+     3 Broy./Diag. 0.40E+00    0.6     0.00005250      -370.5674847072 -6.40E-04
+     4 Broy./Diag. 0.40E+00    0.6     0.00003637      -370.5674147349  7.00E-05
+     5 Broy./Diag. 0.40E+00    0.6     0.00002898      -370.5674497162 -3.50E-05
+     6 Broy./Diag. 0.40E+00    0.6     0.00001819      -370.5673978732  5.18E-05
+     7 Broy./Diag. 0.40E+00    0.6     0.00001215      -370.5674055525 -7.68E-06
+     8 Broy./Diag. 0.40E+00    0.6     0.00002369      -370.5674083377 -2.79E-06
+     9 Broy./Diag. 0.40E+00    0.7     0.00000703      -370.5674112323 -2.89E-06
+    10 Broy./Diag. 0.40E+00    0.6     0.00000686      -370.5674110298  2.03E-07
+    11 Broy./Diag. 0.40E+00    0.7     0.00000236      -370.5674105421  4.88E-07
+    12 Broy./Diag. 0.40E+00    0.6     0.00000147      -370.5674102030  3.39E-07
+    13 Broy./Diag. 0.40E+00    0.6     0.00000015      -370.5674097268  4.76E-07
+
+  *** SCF run converged in    13 steps ***
+
+
+  Electronic density on regular grids:        -47.9999999996        0.0000000004
+  Core density on regular grids:               48.0000000000       -0.0000000000
+  Total charge density on r-space grids:        0.0000000004
+  Total charge density g-space grids:           0.0000000004
+
+  Overlap energy of the core charge distribution:               0.00000000000000
+  Self energy of the core charge distribution:               -605.33077149934945
+  Core Hamiltonian energy:                                    170.38455317373115
+  Hartree energy:                                             105.34314114459417
+  Exchange-correlation energy:                                -41.03507742285490
+
+  DFT+U energy:                                                 0.07074487707499
+
+  Total energy:                                              -370.56740972680399
+
+  Integrated spin density:                                         -0.0000000000
+  Integrated absolute spin density:                                 3.4865141700
+  Ideal and single determinant S**2 :                    0.000000       1.875108
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]           -370.567409580241531
+
+ DEBUG|           E(yx + 0.0010)           E(yx - 0.0010)           f(numerical)
+ DEBUG|            -370.56737572            -370.56740958             0.01692922
+
+ Extrapolation method: GEXT_PROJ
+
+ Spin 1
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Spin 2
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Number of orbital functions:                                                 78
+ Number of independent orbital functions:                                     78
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 NoMix/Diag. 0.40E+00    0.4     0.00005472      -370.5674134075 -3.71E+02
+     2 Broy./Diag. 0.40E+00    0.6     0.00002438      -370.5668067711  6.07E-04
+     3 Broy./Diag. 0.40E+00    0.6     0.00001969      -370.5674265023 -6.20E-04
+     4 Broy./Diag. 0.40E+00    0.6     0.00001658      -370.5673873968  3.91E-05
+     5 Broy./Diag. 0.40E+00    0.6     0.00001926      -370.5674305203 -4.31E-05
+     6 Broy./Diag. 0.40E+00    0.6     0.00002279      -370.5674112507  1.93E-05
+     7 Broy./Diag. 0.40E+00    0.6     0.00001142      -370.5674114684 -2.18E-07
+     8 Broy./Diag. 0.40E+00    0.6     0.00001251      -370.5674121955 -7.27E-07
+     9 Broy./Diag. 0.40E+00    0.6     0.00000176      -370.5674135356 -1.34E-06
+    10 Broy./Diag. 0.40E+00    0.6     0.00000093      -370.5674137185 -1.83E-07
+
+  *** SCF run converged in    10 steps ***
+
+
+  Electronic density on regular grids:        -47.9999999996        0.0000000004
+  Core density on regular grids:               48.0000000000       -0.0000000000
+  Total charge density on r-space grids:        0.0000000004
+  Total charge density g-space grids:           0.0000000004
+
+  Overlap energy of the core charge distribution:               0.00000000000000
+  Self energy of the core charge distribution:               -605.33077149934945
+  Core Hamiltonian energy:                                    170.38441152161863
+  Hartree energy:                                             105.34324017199418
+  Exchange-correlation energy:                                -41.03503661115762
+
+  DFT+U energy:                                                 0.07074269842061
+
+  Total energy:                                              -370.56741371847369
+
+  Integrated spin density:                                         -0.0000000000
+  Integrated absolute spin density:                                 3.4865351643
+  Ideal and single determinant S**2 :                    0.000000       1.875120
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]           -370.567413435385561
+
+ Extrapolation method: GEXT_PROJ
+
+ Spin 1
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Spin 2
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Number of orbital functions:                                                 78
+ Number of independent orbital functions:                                     78
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 NoMix/Diag. 0.40E+00    0.4     0.00010334      -370.5673717452 -3.71E+02
+     2 Broy./Diag. 0.40E+00    0.6     0.00003747      -370.5680568508 -6.85E-04
+     3 Broy./Diag. 0.40E+00    0.6     0.00003113      -370.5672841078  7.73E-04
+     4 Broy./Diag. 0.40E+00    0.6     0.00001954      -370.5673720927 -8.80E-05
+     5 Broy./Diag. 0.40E+00    0.6     0.00001296      -370.5673218432  5.02E-05
+     6 Broy./Diag. 0.40E+00    0.6     0.00001157      -370.5673757941 -5.40E-05
+     7 Broy./Diag. 0.40E+00    0.6     0.00000595      -370.5673749782  8.16E-07
+     8 Broy./Diag. 0.40E+00    0.6     0.00001389      -370.5673737011  1.28E-06
+     9 Broy./Diag. 0.40E+00    0.6     0.00000382      -370.5673716107  2.09E-06
+    10 Broy./Diag. 0.40E+00    0.6     0.00000608      -370.5673713693  2.41E-07
+    11 Broy./Diag. 0.40E+00    0.6     0.00000206      -370.5673714504 -8.11E-08
+    12 Broy./Diag. 0.40E+00    0.6     0.00000166      -370.5673714667 -1.63E-08
+    13 Broy./Diag. 0.40E+00    0.6     0.00000021      -370.5673716895 -2.23E-07
+
+  *** SCF run converged in    13 steps ***
+
+
+  Electronic density on regular grids:        -47.9999999996        0.0000000004
+  Core density on regular grids:               48.0000000000       -0.0000000000
+  Total charge density on r-space grids:        0.0000000004
+  Total charge density g-space grids:           0.0000000004
+
+  Overlap energy of the core charge distribution:               0.00000000000000
+  Self energy of the core charge distribution:               -605.33077149934945
+  Core Hamiltonian energy:                                    170.38614169927465
+  Hartree energy:                                             105.34202754221658
+  Exchange-correlation energy:                                -41.03553756038436
+
+  DFT+U energy:                                                 0.07076812875618
+
+  Total energy:                                              -370.56737168948644
+
+  Integrated spin density:                                         -0.0000000000
+  Integrated absolute spin density:                                 3.4862878893
+  Ideal and single determinant S**2 :                    0.000000       1.874984
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]           -370.567371829208071
+
+ DEBUG|           E(yy + 0.0010)           E(yy - 0.0010)           f(numerical)
+ DEBUG|            -370.56741344            -370.56737183            -0.02080309
+
+ Extrapolation method: GEXT_PROJ
+
+ Spin 1
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Spin 2
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Number of orbital functions:                                                 78
+ Number of independent orbital functions:                                     78
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 NoMix/Diag. 0.40E+00    0.4     0.00002815      -370.5673928786 -3.71E+02
+     2 Broy./Diag. 0.40E+00    0.6     0.00002879      -370.5669290981  4.64E-04
+     3 Broy./Diag. 0.40E+00    0.6     0.00002112      -370.5674390407 -5.10E-04
+     4 Broy./Diag. 0.40E+00    0.6     0.00001086      -370.5673928469  4.62E-05
+     5 Broy./Diag. 0.40E+00    0.6     0.00001024      -370.5674210978 -2.83E-05
+     6 Broy./Diag. 0.40E+00    0.6     0.00000511      -370.5673878201  3.33E-05
+     7 Broy./Diag. 0.40E+00    0.6     0.00000342      -370.5673906343 -2.81E-06
+     8 Broy./Diag. 0.40E+00    0.6     0.00000782      -370.5673917042 -1.07E-06
+     9 Broy./Diag. 0.40E+00    0.6     0.00000267      -370.5673933931 -1.69E-06
+    10 Broy./Diag. 0.40E+00    0.6     0.00000295      -370.5673934728 -7.97E-08
+    11 Broy./Diag. 0.40E+00    0.6     0.00000117      -370.5673933381  1.35E-07
+    12 Broy./Diag. 0.40E+00    0.6     0.00000095      -370.5673932187  1.19E-07
+
+  *** SCF run converged in    12 steps ***
+
+
+  Electronic density on regular grids:        -47.9999999996        0.0000000004
+  Core density on regular grids:               48.0000000000       -0.0000000000
+  Total charge density on r-space grids:        0.0000000004
+  Total charge density g-space grids:           0.0000000004
+
+  Overlap energy of the core charge distribution:               0.00000000000000
+  Self energy of the core charge distribution:               -605.33077149934945
+  Core Hamiltonian energy:                                    170.38527741345280
+  Hartree energy:                                             105.34263293798747
+  Exchange-correlation energy:                                -41.03528748348396
+
+  DFT+U energy:                                                 0.07075541274253
+
+  Total energy:                                              -370.56739321865058
+
+  Integrated spin density:                                          0.0000000000
+  Integrated absolute spin density:                                 3.4864119525
+  Ideal and single determinant S**2 :                    0.000000       1.875052
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]           -370.567392898806531
+
+ Extrapolation method: GEXT_PROJ
+
+ Spin 1
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Spin 2
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Number of orbital functions:                                                 78
+ Number of independent orbital functions:                                     78
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 NoMix/Diag. 0.40E+00    0.4     0.00007148      -370.5673923889 -3.71E+02
+     2 Broy./Diag. 0.40E+00    0.6     0.00003505      -370.5673951058 -2.72E-06
+     3 Broy./Diag. 0.40E+00    0.6     0.00004046      -370.5673923373  2.77E-06
+     4 Broy./Diag. 0.40E+00    0.6     0.00004682      -370.5673929045 -5.67E-07
+     5 Broy./Diag. 0.40E+00    0.6     0.00001944      -370.5673935741 -6.70E-07
+     6 Broy./Diag. 0.40E+00    0.6     0.00001949      -370.5673922163  1.36E-06
+     7 Broy./Diag. 0.40E+00    0.6     0.00002263      -370.5673902016  2.01E-06
+     8 Broy./Diag. 0.40E+00    0.6     0.00000582      -370.5673924786 -2.28E-06
+     9 Broy./Diag. 0.40E+00    0.6     0.00000356      -370.5673926431 -1.65E-07
+    10 Broy./Diag. 0.40E+00    0.6     0.00000045      -370.5673926154  2.76E-08
+
+  *** SCF run converged in    10 steps ***
+
+
+  Electronic density on regular grids:        -47.9999999996        0.0000000004
+  Core density on regular grids:               48.0000000000       -0.0000000000
+  Total charge density on r-space grids:        0.0000000004
+  Total charge density g-space grids:           0.0000000004
+
+  Overlap energy of the core charge distribution:               0.00000000000000
+  Self energy of the core charge distribution:               -605.33077149934945
+  Core Hamiltonian energy:                                    170.38527442766059
+  Hartree energy:                                             105.34263548051270
+  Exchange-correlation energy:                                -41.03528646230674
+
+  DFT+U energy:                                                 0.07075543805111
+
+  Total energy:                                              -370.56739261543186
+
+  Integrated spin density:                                         -0.0000000000
+  Integrated absolute spin density:                                 3.4864112129
+  Ideal and single determinant S**2 :                    0.000000       1.875051
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]           -370.567392455181107
+
+ DEBUG|           E(yz + 0.0010)           E(yz - 0.0010)           f(numerical)
+ DEBUG|            -370.56739290            -370.56739246            -0.00022181
+
+ Extrapolation method: GEXT_PROJ
+
+ Spin 1
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Spin 2
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Number of orbital functions:                                                 78
+ Number of independent orbital functions:                                     78
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 NoMix/Diag. 0.40E+00    0.4     0.00003388      -370.5673822667 -3.71E+02
+     2 Broy./Diag. 0.40E+00    0.6     0.00002868      -370.5680061910 -6.24E-04
+     3 Broy./Diag. 0.40E+00    0.6     0.00002739      -370.5673523332  6.54E-04
+     4 Broy./Diag. 0.40E+00    0.6     0.00002369      -370.5674004868 -4.82E-05
+     5 Broy./Diag. 0.40E+00    0.6     0.00006661      -370.5673657776  3.47E-05
+     6 Broy./Diag. 0.40E+00    0.6     0.00002079      -370.5673968561 -3.11E-05
+     7 Broy./Diag. 0.40E+00    0.6     0.00001171      -370.5673881599  8.70E-06
+     8 Broy./Diag. 0.40E+00    0.6     0.00001569      -370.5673838822  4.28E-06
+     9 Broy./Diag. 0.40E+00    0.6     0.00000254      -370.5673807965  3.09E-06
+    10 Broy./Diag. 0.40E+00    0.6     0.00000182      -370.5673808512 -5.46E-08
+    11 Broy./Diag. 0.40E+00    0.6     0.00000065      -370.5673815990 -7.48E-07
+
+  *** SCF run converged in    11 steps ***
+
+
+  Electronic density on regular grids:        -47.9999999996        0.0000000004
+  Core density on regular grids:               48.0000000000       -0.0000000000
+  Total charge density on r-space grids:        0.0000000004
+  Total charge density g-space grids:           0.0000000004
+
+  Overlap energy of the core charge distribution:               0.00000000000000
+  Self energy of the core charge distribution:               -605.33077149934945
+  Core Hamiltonian energy:                                    170.38571990113368
+  Hartree energy:                                             105.34232342857432
+  Exchange-correlation energy:                                -41.03541535073236
+
+  DFT+U energy:                                                 0.07076192134605
+
+  Total energy:                                              -370.56738159902773
+
+  Integrated spin density:                                         -0.0000000000
+  Integrated absolute spin density:                                 3.4863486038
+  Ideal and single determinant S**2 :                    0.000000       1.875017
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]           -370.567382300415545
+
+ Extrapolation method: GEXT_PROJ
+
+ Spin 1
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Spin 2
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Number of orbital functions:                                                 78
+ Number of independent orbital functions:                                     78
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 NoMix/Diag. 0.40E+00    0.4     0.00692075      -370.5670877189 -3.71E+02
+     2 Broy./Diag. 0.40E+00    0.6     0.00256637      -370.6825218105 -1.15E-01
+     3 Broy./Diag. 0.40E+00    0.6     0.00089821      -370.5658981828  1.17E-01
+     4 Broy./Diag. 0.40E+00    0.6     0.00017024      -370.5733641514 -7.47E-03
+     5 Broy./Diag. 0.40E+00    0.6     0.00002472      -370.5670888851  6.28E-03
+     6 Broy./Diag. 0.40E+00    0.6     0.00001872      -370.5673384205 -2.50E-04
+     7 Broy./Diag. 0.40E+00    0.6     0.00001422      -370.5673637883 -2.54E-05
+     8 Broy./Diag. 0.40E+00    0.6     0.00000521      -370.5673939425 -3.02E-05
+     9 Broy./Diag. 0.40E+00    0.7     0.00000356      -370.5674023061 -8.36E-06
+    10 Broy./Diag. 0.40E+00    0.6     0.00000143      -370.5674057450 -3.44E-06
+    11 Broy./Diag. 0.40E+00    0.6     0.00000174      -370.5674051960  5.49E-07
+    12 Broy./Diag. 0.40E+00    0.6     0.00000054      -370.5674033808  1.82E-06
+
+  *** SCF run converged in    12 steps ***
+
+
+  Electronic density on regular grids:        -47.9999999996        0.0000000004
+  Core density on regular grids:               48.0000000000       -0.0000000000
+  Total charge density on r-space grids:        0.0000000004
+  Total charge density g-space grids:           0.0000000004
+
+  Overlap energy of the core charge distribution:               0.00000000000000
+  Self energy of the core charge distribution:               -605.33077149934945
+  Core Hamiltonian energy:                                    170.38483321020942
+  Hartree energy:                                             105.34294465904946
+  Exchange-correlation energy:                                -41.03515867909482
+
+  DFT+U energy:                                                 0.07074892842031
+
+  Total energy:                                              -370.56740338076509
+
+  Integrated spin density:                                         -0.0000000000
+  Integrated absolute spin density:                                 3.4864746854
+  Ideal and single determinant S**2 :                    0.000000       1.875086
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]           -370.567403034379367
+
+ DEBUG|           E(zx + 0.0010)           E(zx - 0.0010)           f(numerical)
+ DEBUG|            -370.56738230            -370.56740303             0.01036698
+
+ Extrapolation method: GEXT_PROJ
+
+ Spin 1
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Spin 2
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Number of orbital functions:                                                 78
+ Number of independent orbital functions:                                     78
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 NoMix/Diag. 0.40E+00    0.4     0.00004000      -370.5673822702 -3.71E+02
+     2 Broy./Diag. 0.40E+00    0.6     0.00002376      -370.5680659503 -6.84E-04
+     3 Broy./Diag. 0.40E+00    0.6     0.00001943      -370.5673319899  7.34E-04
+     4 Broy./Diag. 0.40E+00    0.6     0.00001439      -370.5673927019 -6.07E-05
+     5 Broy./Diag. 0.40E+00    0.7     0.00001706      -370.5673509354  4.18E-05
+     6 Broy./Diag. 0.40E+00    0.7     0.00000625      -370.5673864521 -3.55E-05
+     7 Broy./Diag. 0.40E+00    0.6     0.00000423      -370.5673849074  1.54E-06
+     8 Broy./Diag. 0.40E+00    0.7     0.00000976      -370.5673837847  1.12E-06
+     9 Broy./Diag. 0.40E+00    0.7     0.00000309      -370.5673817845  2.00E-06
+    10 Broy./Diag. 0.40E+00    0.6     0.00000491      -370.5673817293  5.52E-08
+    11 Broy./Diag. 0.40E+00    0.6     0.00000245      -370.5673818946 -1.65E-07
+    12 Broy./Diag. 0.40E+00    0.6     0.00000187      -370.5673819870 -9.24E-08
+    13 Broy./Diag. 0.40E+00    0.6     0.00000021      -370.5673821868 -2.00E-07
+
+  *** SCF run converged in    13 steps ***
+
+
+  Electronic density on regular grids:        -47.9999999996        0.0000000004
+  Core density on regular grids:               48.0000000000       -0.0000000000
+  Total charge density on r-space grids:        0.0000000004
+  Total charge density g-space grids:           0.0000000004
+
+  Overlap energy of the core charge distribution:               0.00000000000000
+  Self energy of the core charge distribution:               -605.33077149934945
+  Core Hamiltonian energy:                                    170.38571930307651
+  Hartree energy:                                             105.34232351463606
+  Exchange-correlation energy:                                -41.03541537440723
+
+  DFT+U energy:                                                 0.07076186920297
+
+  Total energy:                                              -370.56738218684120
+
+  Integrated spin density:                                          0.0000000000
+  Integrated absolute spin density:                                 3.4863487912
+  Ideal and single determinant S**2 :                    0.000000       1.875017
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]           -370.567382300408326
+
+ Extrapolation method: GEXT_PROJ
+
+ Spin 1
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Spin 2
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Number of orbital functions:                                                 78
+ Number of independent orbital functions:                                     78
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 NoMix/Diag. 0.40E+00    0.4     0.00007053      -370.5674029588 -3.71E+02
+     2 Broy./Diag. 0.40E+00    0.6     0.00004287      -370.5660915795  1.31E-03
+     3 Broy./Diag. 0.40E+00    0.6     0.00003535      -370.5674598836 -1.37E-03
+     4 Broy./Diag. 0.40E+00    0.6     0.00002935      -370.5673601554  9.97E-05
+     5 Broy./Diag. 0.40E+00    0.6     0.00004413      -370.5674414780 -8.13E-05
+     6 Broy./Diag. 0.40E+00    0.6     0.00002178      -370.5673939440  4.75E-05
+     7 Broy./Diag. 0.40E+00    0.6     0.00001332      -370.5673970483 -3.10E-06
+     8 Broy./Diag. 0.40E+00    0.6     0.00002783      -370.5674000359 -2.99E-06
+     9 Broy./Diag. 0.40E+00    0.6     0.00000540      -370.5674055855 -5.55E-06
+    10 Broy./Diag. 0.40E+00    0.6     0.00000543      -370.5674053863  1.99E-07
+    11 Broy./Diag. 0.40E+00    0.6     0.00000083      -370.5674040084  1.38E-06
+
+  *** SCF run converged in    11 steps ***
+
+
+  Electronic density on regular grids:        -47.9999999996        0.0000000004
+  Core density on regular grids:               48.0000000000       -0.0000000000
+  Total charge density on r-space grids:        0.0000000004
+  Total charge density g-space grids:           0.0000000004
+
+  Overlap energy of the core charge distribution:               0.00000000000000
+  Self energy of the core charge distribution:               -605.33077149934945
+  Core Hamiltonian energy:                                    170.38483265719469
+  Hartree energy:                                             105.34294461716929
+  Exchange-correlation energy:                                -41.03515869048095
+
+  DFT+U energy:                                                 0.07074890709610
+
+  Total energy:                                              -370.56740400837032
+
+  Integrated spin density:                                         -0.0000000000
+  Integrated absolute spin density:                                 3.4864747541
+  Ideal and single determinant S**2 :                    0.000000       1.875086
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]           -370.567403034383915
+
+ DEBUG|           E(zy + 0.0010)           E(zy - 0.0010)           f(numerical)
+ DEBUG|            -370.56738230            -370.56740303             0.01036699
+
+ Extrapolation method: GEXT_PROJ
+
+ Spin 1
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Spin 2
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Number of orbital functions:                                                 78
+ Number of independent orbital functions:                                     78
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 NoMix/Diag. 0.40E+00    0.4     0.00005580      -370.5674158364 -3.71E+02
+     2 Broy./Diag. 0.40E+00    0.6     0.00002891      -370.5663782599  1.04E-03
+     3 Broy./Diag. 0.40E+00    0.6     0.00001842      -370.5674531516 -1.07E-03
+     4 Broy./Diag. 0.40E+00    0.6     0.00001465      -370.5673760283  7.71E-05
+     5 Broy./Diag. 0.40E+00    0.6     0.00001677      -370.5674385532 -6.25E-05
+     6 Broy./Diag. 0.40E+00    0.7     0.00001197      -370.5674140009  2.46E-05
+     7 Broy./Diag. 0.40E+00    0.6     0.00000849      -370.5674129412  1.06E-06
+     8 Broy./Diag. 0.40E+00    0.6     0.00001244      -370.5674134489 -5.08E-07
+     9 Broy./Diag. 0.40E+00    0.6     0.00000475      -370.5674158250 -2.38E-06
+    10 Broy./Diag. 0.40E+00    0.7     0.00000218      -370.5674166167 -7.92E-07
+    11 Broy./Diag. 0.40E+00    0.6     0.00000129      -370.5674165469  6.98E-08
+    12 Broy./Diag. 0.40E+00    0.6     0.00000047      -370.5674162060  3.41E-07
+
+  *** SCF run converged in    12 steps ***
+
+
+  Electronic density on regular grids:        -47.9999999996        0.0000000004
+  Core density on regular grids:               48.0000000000       -0.0000000000
+  Total charge density on r-space grids:        0.0000000004
+  Total charge density g-space grids:           0.0000000004
+
+  Overlap energy of the core charge distribution:               0.00000000000000
+  Self energy of the core charge distribution:               -605.33077149934945
+  Core Hamiltonian energy:                                    170.38430476355273
+  Hartree energy:                                             105.34331507072108
+  Exchange-correlation energy:                                -41.03500567220990
+
+  DFT+U energy:                                                 0.07074113128863
+
+  Total energy:                                              -370.56741620599689
+
+  Integrated spin density:                                          0.0000000000
+  Integrated absolute spin density:                                 3.4865503229
+  Ideal and single determinant S**2 :                    0.000000       1.875128
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]           -370.567415864767497
+
+ Extrapolation method: GEXT_PROJ
+
+ Spin 1
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Spin 2
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Number of orbital functions:                                                 78
+ Number of independent orbital functions:                                     78
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 NoMix/Diag. 0.40E+00    0.4     0.00013099      -370.5673692963 -3.71E+02
+     2 Broy./Diag. 0.40E+00    0.7     0.00006524      -370.5681371829 -7.68E-04
+     3 Broy./Diag. 0.40E+00    0.6     0.00004866      -370.5672693974  8.68E-04
+     4 Broy./Diag. 0.40E+00    0.6     0.00002065      -370.5673652515 -9.59E-05
+     5 Broy./Diag. 0.40E+00    0.6     0.00001111      -370.5673133164  5.19E-05
+     6 Broy./Diag. 0.40E+00    0.6     0.00000412      -370.5673728732 -5.96E-05
+     7 Broy./Diag. 0.40E+00    0.6     0.00000154      -370.5673720665  8.07E-07
+     8 Broy./Diag. 0.40E+00    0.6     0.00000202      -370.5673709175  1.15E-06
+     9 Broy./Diag. 0.40E+00    0.7     0.00000031      -370.5673696613  1.26E-06
+
+  *** SCF run converged in     9 steps ***
+
+
+  Electronic density on regular grids:        -47.9999999996        0.0000000004
+  Core density on regular grids:               48.0000000000       -0.0000000000
+  Total charge density on r-space grids:        0.0000000004
+  Total charge density g-space grids:           0.0000000004
+
+  Overlap energy of the core charge distribution:               0.00000000000000
+  Self energy of the core charge distribution:               -605.33077149934945
+  Core Hamiltonian energy:                                    170.38624831082299
+  Hartree energy:                                             105.34195243346740
+  Exchange-correlation energy:                                -41.03556857765098
+
+  DFT+U energy:                                                 0.07076967143658
+
+  Total energy:                                              -370.56736966127346
+
+  Integrated spin density:                                          0.0000000000
+  Integrated absolute spin density:                                 3.4862732148
+  Ideal and single determinant S**2 :                    0.000000       1.874975
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]           -370.567369380631703
+
+ DEBUG|           E(zz + 0.0010)           E(zz - 0.0010)           f(numerical)
+ DEBUG|            -370.56741586            -370.56736938            -0.02324207
+
+ Extrapolation method: GEXT_PROJ
+
+ Spin 1
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Spin 2
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Number of orbital functions:                                                 78
+ Number of independent orbital functions:                                     78
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 NoMix/Diag. 0.40E+00    0.4     0.00006550      -370.5673926727 -3.71E+02
+     2 Broy./Diag. 0.40E+00    0.6     0.00003248      -370.5670089740  3.84E-04
+     3 Broy./Diag. 0.40E+00    0.6     0.00002419      -370.5674424367 -4.33E-04
+     4 Broy./Diag. 0.40E+00    0.6     0.00001021      -370.5673946896  4.77E-05
+     5 Broy./Diag. 0.40E+00    0.7     0.00000547      -370.5674207298 -2.60E-05
+     6 Broy./Diag. 0.40E+00    0.6     0.00000205      -370.5673909882  2.97E-05
+     7 Broy./Diag. 0.40E+00    0.6     0.00000078      -370.5673913675 -3.79E-07
+
+  *** SCF run converged in     7 steps ***
+
+
+  Electronic density on regular grids:        -47.9999999996        0.0000000004
+  Core density on regular grids:               48.0000000000       -0.0000000000
+  Total charge density on r-space grids:        0.0000000004
+  Total charge density g-space grids:           0.0000000004
+
+  Overlap energy of the core charge distribution:               0.00000000000000
+  Self energy of the core charge distribution:               -605.33077149934945
+  Core Hamiltonian energy:                                    170.38527799208913
+  Hartree energy:                                             105.34263391788484
+  Exchange-correlation energy:                                -41.03528713933041
+
+  DFT+U energy:                                                 0.07075536116015
+
+  Total energy:                                              -370.56739136754578
+
+  Integrated spin density:                                          0.0000000000
+  Integrated absolute spin density:                                 3.4864121492
+  Ideal and single determinant S**2 :                    0.000000       1.875052
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]           -370.567392693738498
+
+ STRESS| Numerical stress tensor [hartree/bohr]
+ STRESS|                        x                   y                   z
+ STRESS|      x        5.26560293250E-04   2.33512189854E-05   1.42999852912E-05
+ STRESS|      y        2.33512189854E-05   4.56154315485E-04   4.31151368085E-06
+ STRESS|      z        1.42999852912E-05   4.31151368085E-06   4.51753891361E-04
+ STRESS| 1/3 Trace                                             4.78156166699E-04
+ STRESS| Determinant                                           1.08161489751E-10
+
+ STRESS| Eigenvectors and eigenvalues of the numerical stress tensor [hartree/bohr]
+ STRESS|                        1                   2                   3
+ STRESS| Eigenvalues   4.49113435535E-04   4.49113688142E-04   5.36241376419E-04
+ STRESS|      x          -0.300109008175     -0.145079497369      0.942807786696
+ STRESS|      y           0.496580318913      0.820121406545      0.284269001819
+ STRESS|      z           0.814458452029     -0.553491479582      0.174082198830
+
+ **************************** NUMERICAL STRESS END *****************************
+
+ DEBUG| Numerical pv_virial [a.u.]
+ DEBUG|                   0.128683504528      0.005706690635      0.003494703732
+ DEBUG|                   0.005706690635      0.111477330659      0.001053669822
+ DEBUG|                   0.003494703732      0.001053669822      0.110401932447
+
+ DEBUG| Analytical pv_virial [a.u.]
+ DEBUG|                   0.128683288119      0.005706614156      0.003494588942
+ DEBUG|                   0.005706614156      0.111477150236      0.001053637630
+ DEBUG|                   0.003494588942      0.001053637630      0.110401743789
+
+ DEBUG| Difference pv_virial [a.u.]
+ DEBUG|                   0.000000216410      0.000000076479      0.000000114790
+ DEBUG|                   0.000000076479      0.000000180423      0.000000032191
+ DEBUG|                   0.000000114790      0.000000032191      0.000000188658
+ DEBUG| Sum of differences                                        0.000001032410
+
+ DEBUG| Relative error pv_virial
+ DEBUG| Threshold value for error check [a.u.]                    1.00000000E-05
+ DEBUG|                           0.00 %              0.00 %              0.00 %
+ DEBUG|                           0.00 %              0.00 %              0.00 %
+ DEBUG|                           0.00 %              0.00 %              0.00 %
+ DEBUG| Maximum accepted error                                            0.20 %
+
+ Extrapolation method: GEXT_PROJ
+
+ Spin 1
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Spin 2
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Number of orbital functions:                                                 78
+ Number of independent orbital functions:                                     78
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 NoMix/Diag. 0.40E+00    0.4     0.00000056      -370.5673926937 -3.71E+02
+
+  *** SCF run converged in     1 steps ***
+
+
+  Electronic density on regular grids:        -47.9999999996        0.0000000004
+  Core density on regular grids:               48.0000000000       -0.0000000000
+  Total charge density on r-space grids:        0.0000000004
+  Total charge density g-space grids:           0.0000000004
+
+  Overlap energy of the core charge distribution:               0.00000000000000
+  Self energy of the core charge distribution:               -605.33077149934945
+  Core Hamiltonian energy:                                    170.38527708024546
+  Hartree energy:                                             105.34263346728967
+  Exchange-correlation energy:                                -41.03528714158659
+
+  DFT+U energy:                                                 0.07075539966243
+
+  Total energy:                                              -370.56739269373850
+
+  Integrated spin density:                                         -0.0000000000
+  Integrated absolute spin density:                                 3.4864120604
+  Ideal and single determinant S**2 :                    0.000000       1.875052
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]           -370.567392693738952
+
+ Extrapolation method: GEXT_PROJ
+
+ Spin 1
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Spin 2
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Number of orbital functions:                                                 78
+ Number of independent orbital functions:                                     78
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 NoMix/Diag. 0.40E+00    0.4     0.00007914      -370.5673925473 -3.71E+02
+     2 Broy./Diag. 0.40E+00    0.6     0.00007676      -370.5673877823  4.77E-06
+     3 Broy./Diag. 0.40E+00    0.6     0.00002512      -370.5673968031 -9.02E-06
+     4 Broy./Diag. 0.40E+00    0.6     0.00000687      -370.5673921965  4.61E-06
+     5 Broy./Diag. 0.40E+00    0.6     0.00000142      -370.5673928239 -6.27E-07
+     6 Broy./Diag. 0.40E+00    0.6     0.00000071      -370.5673914583  1.37E-06
+
+  *** SCF run converged in     6 steps ***
+
+
+  Electronic density on regular grids:        -47.9999999996        0.0000000004
+  Core density on regular grids:               48.0000000000       -0.0000000000
+  Total charge density on r-space grids:        0.0000000004
+  Total charge density g-space grids:           0.0000000004
+
+  Overlap energy of the core charge distribution:               0.00000000000000
+  Self energy of the core charge distribution:               -605.33077149934945
+  Core Hamiltonian energy:                                    170.38527814979929
+  Hartree energy:                                             105.34263357794477
+  Exchange-correlation energy:                                -41.03528711919895
+
+  DFT+U energy:                                                 0.07075543252961
+
+  Total energy:                                              -370.56739145827476
+
+  Integrated spin density:                                          0.0000000000
+  Integrated absolute spin density:                                 3.4864145125
+  Ideal and single determinant S**2 :                    0.000000       1.875052
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]           -370.567392610163495
+
+ Extrapolation method: GEXT_PROJ
+
+ Spin 1
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Spin 2
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Number of orbital functions:                                                 78
+ Number of independent orbital functions:                                     78
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 NoMix/Diag. 0.40E+00    0.4     0.00015011      -370.5673924160 -3.71E+02
+     2 Broy./Diag. 0.40E+00    0.6     0.00014314      -370.5673938125 -1.40E-06
+     3 Broy./Diag. 0.40E+00    0.6     0.00004537      -370.5673948505 -1.04E-06
+     4 Broy./Diag. 0.40E+00    0.6     0.00001132      -370.5673924836  2.37E-06
+     5 Broy./Diag. 0.40E+00    0.6     0.00000233      -370.5673927462 -2.63E-07
+     6 Broy./Diag. 0.40E+00    0.6     0.00000114      -370.5673920036  7.43E-07
+     7 Broy./Diag. 0.40E+00    0.6     0.00000042      -370.5673928576 -8.54E-07
+
+  *** SCF run converged in     7 steps ***
+
+
+  Electronic density on regular grids:        -47.9999999996        0.0000000004
+  Core density on regular grids:               48.0000000000       -0.0000000000
+  Total charge density on r-space grids:        0.0000000004
+  Total charge density g-space grids:           0.0000000004
+
+  Overlap energy of the core charge distribution:               0.00000000000000
+  Self energy of the core charge distribution:               -605.33077149934945
+  Core Hamiltonian energy:                                    170.38527523782713
+  Hartree energy:                                             105.34263488531184
+  Exchange-correlation energy:                                -41.03528689847361
+
+  DFT+U energy:                                                 0.07075541712215
+
+  Total energy:                                              -370.56739285756191
+
+  Integrated spin density:                                          0.0000000000
+  Integrated absolute spin density:                                 3.4864138123
+  Ideal and single determinant S**2 :                    0.000000       1.875051
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]           -370.567392610159231
+
+ DEBUG| Atom    E(x + 0.0010)    E(x - 0.0010)     f(numerical)    f(analytical)
+ DEBUG|    1    -370.56739261    -370.56739261       0.00000000      -0.00000003
+
+ Extrapolation method: GEXT_PROJ
+
+ Spin 1
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Spin 2
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Number of orbital functions:                                                 78
+ Number of independent orbital functions:                                     78
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 NoMix/Diag. 0.40E+00    0.4     0.00011636      -370.5673925371 -3.71E+02
+     2 Broy./Diag. 0.40E+00    0.6     0.00009456      -370.5673978151 -5.28E-06
+     3 Broy./Diag. 0.40E+00    0.6     0.00003060      -370.5673886556  9.16E-06
+     4 Broy./Diag. 0.40E+00    0.6     0.00000769      -370.5673929285 -4.27E-06
+     5 Broy./Diag. 0.40E+00    0.6     0.00000181      -370.5673924327  4.96E-07
+     6 Broy./Diag. 0.40E+00    0.6     0.00000091      -370.5673935325 -1.10E-06
+
+  *** SCF run converged in     6 steps ***
+
+
+  Electronic density on regular grids:        -47.9999999996        0.0000000004
+  Core density on regular grids:               48.0000000000       -0.0000000000
+  Total charge density on r-space grids:        0.0000000004
+  Total charge density g-space grids:           0.0000000004
+
+  Overlap energy of the core charge distribution:               0.00000000000000
+  Self energy of the core charge distribution:               -605.33077149934945
+  Core Hamiltonian energy:                                    170.38527528674027
+  Hartree energy:                                             105.34263427979103
+  Exchange-correlation energy:                                -41.03528701187376
+
+  DFT+U energy:                                                 0.07075541222963
+
+  Total energy:                                              -370.56739353246235
+
+  Integrated spin density:                                          0.0000000000
+  Integrated absolute spin density:                                 3.4864127715
+  Ideal and single determinant S**2 :                    0.000000       1.875052
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]           -370.567392646572102
+
+ Extrapolation method: GEXT_PROJ
+
+ Spin 1
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Spin 2
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Number of orbital functions:                                                 78
+ Number of independent orbital functions:                                     78
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 NoMix/Diag. 0.40E+00    0.4     0.00012308      -370.5673924635 -3.71E+02
+     2 Broy./Diag. 0.40E+00    0.6     0.00004392      -370.5673949700 -2.51E-06
+     3 Broy./Diag. 0.40E+00    0.6     0.00001622      -370.5673909492  4.02E-06
+     4 Broy./Diag. 0.40E+00    0.6     0.00000599      -370.5673930311 -2.08E-06
+     5 Broy./Diag. 0.40E+00    0.6     0.00000097      -370.5673925078  5.23E-07
+
+  *** SCF run converged in     5 steps ***
+
+
+  Electronic density on regular grids:        -47.9999999996        0.0000000004
+  Core density on regular grids:               48.0000000000       -0.0000000000
+  Total charge density on r-space grids:        0.0000000004
+  Total charge density g-space grids:           0.0000000004
+
+  Overlap energy of the core charge distribution:               0.00000000000000
+  Self energy of the core charge distribution:               -605.33077149934945
+  Core Hamiltonian energy:                                    170.38527696779164
+  Hartree energy:                                             105.34263371161303
+  Exchange-correlation energy:                                -41.03528710690325
+
+  DFT+U energy:                                                 0.07075541908248
+
+  Total energy:                                              -370.56739250776553
+
+  Integrated spin density:                                          0.0000000000
+  Integrated absolute spin density:                                 3.4864130585
+  Ideal and single determinant S**2 :                    0.000000       1.875052
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]           -370.567392646570909
+
+ DEBUG| Atom    E(y + 0.0010)    E(y - 0.0010)     f(numerical)    f(analytical)
+ DEBUG|    1    -370.56739265    -370.56739265       0.00000000      -0.00000001
+
+ Extrapolation method: GEXT_PROJ
+
+ Spin 1
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Spin 2
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Number of orbital functions:                                                 78
+ Number of independent orbital functions:                                     78
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 NoMix/Diag. 0.40E+00    0.4     0.00010022      -370.5673925444 -3.71E+02
+     2 Broy./Diag. 0.40E+00    0.6     0.00003580      -370.5673934208 -8.76E-07
+     3 Broy./Diag. 0.40E+00    0.6     0.00001321      -370.5673933340  8.69E-08
+     4 Broy./Diag. 0.40E+00    0.6     0.00000401      -370.5673925400  7.94E-07
+     5 Broy./Diag. 0.40E+00    0.6     0.00000108      -370.5673926664 -1.26E-07
+     6 Broy./Diag. 0.40E+00    0.6     0.00000033      -370.5673925312  1.35E-07
+
+  *** SCF run converged in     6 steps ***
+
+
+  Electronic density on regular grids:        -47.9999999996        0.0000000004
+  Core density on regular grids:               48.0000000000       -0.0000000000
+  Total charge density on r-space grids:        0.0000000004
+  Total charge density g-space grids:           0.0000000004
+
+  Overlap energy of the core charge distribution:               0.00000000000000
+  Self energy of the core charge distribution:               -605.33077149934945
+  Core Hamiltonian energy:                                    170.38527683624761
+  Hartree energy:                                             105.34263380643341
+  Exchange-correlation energy:                                -41.03528709161110
+
+  DFT+U energy:                                                 0.07075541704149
+
+  Total energy:                                              -370.56739253123806
+
+  Integrated spin density:                                          0.0000000000
+  Integrated absolute spin density:                                 3.4864130688
+  Ideal and single determinant S**2 :                    0.000000       1.875052
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]           -370.567392648846976
+
+ Extrapolation method: GEXT_PROJ
+
+ Spin 1
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Spin 2
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Number of orbital functions:                                                 78
+ Number of independent orbital functions:                                     78
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 NoMix/Diag. 0.40E+00    0.4     0.00010998      -370.5673924665 -3.71E+02
+     2 Broy./Diag. 0.40E+00    0.6     0.00002684      -370.5673953069 -2.84E-06
+     3 Broy./Diag. 0.40E+00    0.6     0.00001324      -370.5673924553  2.85E-06
+     4 Broy./Diag. 0.40E+00    0.6     0.00000601      -370.5673928218 -3.66E-07
+     5 Broy./Diag. 0.40E+00    0.6     0.00000131      -370.5673925688  2.53E-07
+     6 Broy./Diag. 0.40E+00    0.6     0.00000038      -370.5673928151 -2.46E-07
+
+  *** SCF run converged in     6 steps ***
+
+
+  Electronic density on regular grids:        -47.9999999996        0.0000000004
+  Core density on regular grids:               48.0000000000       -0.0000000000
+  Total charge density on r-space grids:        0.0000000004
+  Total charge density g-space grids:           0.0000000004
+
+  Overlap energy of the core charge distribution:               0.00000000000000
+  Self energy of the core charge distribution:               -605.33077149934945
+  Core Hamiltonian energy:                                    170.38527643582040
+  Hartree energy:                                             105.34263390755896
+  Exchange-correlation energy:                                -41.03528707479823
+
+  DFT+U energy:                                                 0.07075541568489
+
+  Total energy:                                              -370.56739281508345
+
+  Integrated spin density:                                          0.0000000000
+  Integrated absolute spin density:                                 3.4864130093
+  Ideal and single determinant S**2 :                    0.000000       1.875052
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]           -370.567392648848283
+
+ DEBUG| Atom    E(z + 0.0010)    E(z - 0.0010)     f(numerical)    f(analytical)
+ DEBUG|    1    -370.56739265    -370.56739265      -0.00000000      -0.00000001
+
+ DEBUG| Atom  Coordinate   f(numerical)   f(analytical)   Difference   Error [%]
+ DEBUG|    1      x          0.00000000     -0.00000003  -0.00000003           -
+ DEBUG|    1      y          0.00000000     -0.00000001  -0.00000001           -
+ DEBUG|    1      z         -0.00000000     -0.00000001  -0.00000001           -
+
+ Extrapolation method: GEXT_PROJ
+
+ Spin 1
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Spin 2
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Number of orbital functions:                                                 78
+ Number of independent orbital functions:                                     78
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 NoMix/Diag. 0.40E+00    0.4     0.00008667      -370.5673924892 -3.71E+02
+     2 Broy./Diag. 0.40E+00    0.6     0.00004607      -370.5673940481 -1.56E-06
+     3 Broy./Diag. 0.40E+00    0.6     0.00001741      -370.5673928585  1.19E-06
+     4 Broy./Diag. 0.40E+00    0.6     0.00000892      -370.5673925897  2.69E-07
+     5 Broy./Diag. 0.40E+00    0.6     0.00000588      -370.5673926449 -5.52E-08
+     6 Broy./Diag. 0.40E+00    0.6     0.00000396      -370.5673924811  1.64E-07
+     7 Broy./Diag. 0.40E+00    0.6     0.00000298      -370.5673927662 -2.85E-07
+     8 Broy./Diag. 0.40E+00    0.6     0.00000437      -370.5673925068  2.59E-07
+     9 Broy./Diag. 0.40E+00    0.6     0.00000306      -370.5673925907 -8.40E-08
+    10 Broy./Diag. 0.40E+00    0.6     0.00000263      -370.5673924145  1.76E-07
+    11 Broy./Diag. 0.40E+00    0.6     0.00000168      -370.5673928441 -4.30E-07
+    12 Broy./Diag. 0.40E+00    0.6     0.00000102      -370.5673916703  1.17E-06
+    13 Broy./Diag. 0.40E+00    0.7     0.00000088      -370.5673928309 -1.16E-06
+
+  *** SCF run converged in    13 steps ***
+
+
+  Electronic density on regular grids:        -47.9999999996        0.0000000004
+  Core density on regular grids:               48.0000000000       -0.0000000000
+  Total charge density on r-space grids:        0.0000000004
+  Total charge density g-space grids:           0.0000000004
+
+  Overlap energy of the core charge distribution:               0.00000000000000
+  Self energy of the core charge distribution:               -605.33077149934945
+  Core Hamiltonian energy:                                    170.38527625417268
+  Hartree energy:                                             105.34263400040561
+  Exchange-correlation energy:                                -41.03528701060351
+
+  DFT+U energy:                                                 0.07075542443124
+
+  Total energy:                                              -370.56739283094339
+
+  Integrated spin density:                                         -0.0000000000
+  Integrated absolute spin density:                                 3.4864133230
+  Ideal and single determinant S**2 :                    0.000000       1.875052
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]           -370.567392599519792
+
+ Extrapolation method: GEXT_PROJ
+
+ Spin 1
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Spin 2
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Number of orbital functions:                                                 78
+ Number of independent orbital functions:                                     78
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 NoMix/Diag. 0.40E+00    0.4     0.00008679      -370.5673923919 -3.71E+02
+     2 Broy./Diag. 0.40E+00    0.6     0.00007046      -370.5673951200 -2.73E-06
+     3 Broy./Diag. 0.40E+00    0.6     0.00002871      -370.5673930536  2.07E-06
+     4 Broy./Diag. 0.40E+00    0.6     0.00001767      -370.5673925784  4.75E-07
+     5 Broy./Diag. 0.40E+00    0.7     0.00001123      -370.5673926568 -7.84E-08
+     6 Broy./Diag. 0.40E+00    0.6     0.00000806      -370.5673923729  2.84E-07
+     7 Broy./Diag. 0.40E+00    0.6     0.00000834      -370.5673925653 -1.92E-07
+     8 Broy./Diag. 0.40E+00    0.6     0.00000478      -370.5673917468  8.18E-07
+     9 Broy./Diag. 0.40E+00    0.6     0.00000521      -370.5673950168 -3.27E-06
+    10 Broy./Diag. 0.40E+00    0.7     0.00000426      -370.5673901145  4.90E-06
+    11 Broy./Diag. 0.40E+00    0.6     0.00000384      -370.5673933258 -3.21E-06
+    12 Broy./Diag. 0.40E+00    0.6     0.00000204      -370.5673925051  8.21E-07
+    13 Broy./Diag. 0.40E+00    0.6     0.00000101      -370.5673927238 -2.19E-07
+    14 Broy./Diag. 0.40E+00    0.6     0.00000032      -370.5673925586  1.65E-07
+
+  *** SCF run converged in    14 steps ***
+
+
+  Electronic density on regular grids:        -47.9999999996        0.0000000004
+  Core density on regular grids:               48.0000000000       -0.0000000000
+  Total charge density on r-space grids:        0.0000000004
+  Total charge density g-space grids:           0.0000000004
+
+  Overlap energy of the core charge distribution:               0.00000000000000
+  Self energy of the core charge distribution:               -605.33077149934945
+  Core Hamiltonian energy:                                    170.38527654418286
+  Hartree energy:                                             105.34263398497745
+  Exchange-correlation energy:                                -41.03528701312311
+
+  DFT+U energy:                                                 0.07075542467303
+
+  Total energy:                                              -370.56739255863920
+
+  Integrated spin density:                                          0.0000000000
+  Integrated absolute spin density:                                 3.4864133344
+  Ideal and single determinant S**2 :                    0.000000       1.875052
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]           -370.567392599520531
+
+ DEBUG| Atom    E(x + 0.0010)    E(x - 0.0010)     f(numerical)    f(analytical)
+ DEBUG|    2    -370.56739260    -370.56739260      -0.00000000      -0.00000000
+
+ Extrapolation method: GEXT_PROJ
+
+ Spin 1
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Spin 2
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Number of orbital functions:                                                 78
+ Number of independent orbital functions:                                     78
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 NoMix/Diag. 0.40E+00    0.4     0.00006961      -370.5673925278 -3.71E+02
+     2 Broy./Diag. 0.40E+00    0.6     0.00004937      -370.5673933324 -8.05E-07
+     3 Broy./Diag. 0.40E+00    0.6     0.00001945      -370.5673925664  7.66E-07
+     4 Broy./Diag. 0.40E+00    0.6     0.00001038      -370.5673926462 -7.98E-08
+     5 Broy./Diag. 0.40E+00    0.6     0.00000768      -370.5673926491 -2.89E-09
+     6 Broy./Diag. 0.40E+00    0.6     0.00000643      -370.5673926166  3.25E-08
+     7 Broy./Diag. 0.40E+00    0.6     0.00000914      -370.5673926303 -1.37E-08
+     8 Broy./Diag. 0.40E+00    0.6     0.00000700      -370.5673925957  3.46E-08
+     9 Broy./Diag. 0.40E+00    0.7     0.00000879      -370.5673929185 -3.23E-07
+    10 Broy./Diag. 0.40E+00    0.6     0.00000369      -370.5673918882  1.03E-06
+    11 Broy./Diag. 0.40E+00    0.7     0.00000256      -370.5673942500 -2.36E-06
+    12 Broy./Diag. 0.40E+00    0.6     0.00000153      -370.5673923087  1.94E-06
+    13 Broy./Diag. 0.40E+00    0.6     0.00000069      -370.5673929009 -5.92E-07
+
+  *** SCF run converged in    13 steps ***
+
+
+  Electronic density on regular grids:        -47.9999999996        0.0000000004
+  Core density on regular grids:               48.0000000000       -0.0000000000
+  Total charge density on r-space grids:        0.0000000004
+  Total charge density g-space grids:           0.0000000004
+
+  Overlap energy of the core charge distribution:               0.00000000000000
+  Self energy of the core charge distribution:               -605.33077149934945
+  Core Hamiltonian energy:                                    170.38527629247389
+  Hartree energy:                                             105.34263394161212
+  Exchange-correlation energy:                                -41.03528705292233
+
+  DFT+U energy:                                                 0.07075541731344
+
+  Total energy:                                              -370.56739290087233
+
+  Integrated spin density:                                         -0.0000000000
+  Integrated absolute spin density:                                 3.4864130556
+  Ideal and single determinant S**2 :                    0.000000       1.875052
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]           -370.567392645650443
+
+ Extrapolation method: GEXT_PROJ
+
+ Spin 1
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Spin 2
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Number of orbital functions:                                                 78
+ Number of independent orbital functions:                                     78
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 NoMix/Diag. 0.40E+00    0.4     0.00014177      -370.5673924244 -3.71E+02
+     2 Broy./Diag. 0.40E+00    0.6     0.00003914      -370.5673938459 -1.42E-06
+     3 Broy./Diag. 0.40E+00    0.7     0.00003064      -370.5673924574  1.39E-06
+     4 Broy./Diag. 0.40E+00    0.6     0.00002392      -370.5673927085 -2.51E-07
+     5 Broy./Diag. 0.40E+00    0.6     0.00002383      -370.5673926260  8.25E-08
+     6 Broy./Diag. 0.40E+00    0.7     0.00002514      -370.5673926683 -4.24E-08
+     7 Broy./Diag. 0.40E+00    0.6     0.00004419      -370.5673926144  5.40E-08
+     8 Broy./Diag. 0.40E+00    0.6     0.00001914      -370.5673926496 -3.52E-08
+     9 Broy./Diag. 0.40E+00    0.6     0.00000977      -370.5673924551  1.95E-07
+    10 Broy./Diag. 0.40E+00    0.6     0.00000302      -370.5673927356 -2.81E-07
+    11 Broy./Diag. 0.40E+00    0.6     0.00000078      -370.5673918720  8.64E-07
+
+  *** SCF run converged in    11 steps ***
+
+
+  Electronic density on regular grids:        -47.9999999996        0.0000000004
+  Core density on regular grids:               48.0000000000       -0.0000000000
+  Total charge density on r-space grids:        0.0000000004
+  Total charge density g-space grids:           0.0000000004
+
+  Overlap energy of the core charge distribution:               0.00000000000000
+  Self energy of the core charge distribution:               -605.33077149934945
+  Core Hamiltonian energy:                                    170.38527760156057
+  Hartree energy:                                             105.34263369917699
+  Exchange-correlation energy:                                -41.03528709370252
+
+  DFT+U energy:                                                 0.07075542030885
+
+  Total energy:                                              -370.56739187200560
+
+  Integrated spin density:                                         -0.0000000000
+  Integrated absolute spin density:                                 3.4864131874
+  Ideal and single determinant S**2 :                    0.000000       1.875052
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]           -370.567392645650216
+
+ DEBUG| Atom    E(y + 0.0010)    E(y - 0.0010)     f(numerical)    f(analytical)
+ DEBUG|    2    -370.56739265    -370.56739265       0.00000000      -0.00000000
+
+ Extrapolation method: GEXT_PROJ
+
+ Spin 1
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Spin 2
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Number of orbital functions:                                                 78
+ Number of independent orbital functions:                                     78
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 NoMix/Diag. 0.40E+00    0.4     0.00011242      -370.5673925254 -3.71E+02
+     2 Broy./Diag. 0.40E+00    0.6     0.00003476      -370.5673920651  4.60E-07
+     3 Broy./Diag. 0.40E+00    0.7     0.00002313      -370.5673936783 -1.61E-06
+     4 Broy./Diag. 0.40E+00    0.6     0.00001677      -370.5673924483  1.23E-06
+     5 Broy./Diag. 0.40E+00    0.6     0.00001465      -370.5673926790 -2.31E-07
+     6 Broy./Diag. 0.40E+00    0.6     0.00001386      -370.5673925847  9.43E-08
+     7 Broy./Diag. 0.40E+00    0.6     0.00002804      -370.5673926275 -4.28E-08
+     8 Broy./Diag. 0.40E+00    0.6     0.00001050      -370.5673923175  3.10E-07
+     9 Broy./Diag. 0.40E+00    0.6     0.00000700      -370.5673963280 -4.01E-06
+    10 Broy./Diag. 0.40E+00    0.7     0.00000215      -370.5673902206  6.11E-06
+    11 Broy./Diag. 0.40E+00    0.7     0.00000134      -370.5673932117 -2.99E-06
+    12 Broy./Diag. 0.40E+00    0.6     0.00000044      -370.5673925649  6.47E-07
+
+  *** SCF run converged in    12 steps ***
+
+
+  Electronic density on regular grids:        -47.9999999996        0.0000000004
+  Core density on regular grids:               48.0000000000       -0.0000000000
+  Total charge density on r-space grids:        0.0000000004
+  Total charge density g-space grids:           0.0000000004
+
+  Overlap energy of the core charge distribution:               0.00000000000000
+  Self energy of the core charge distribution:               -605.33077149934945
+  Core Hamiltonian energy:                                    170.38527671686501
+  Hartree energy:                                             105.34263386737285
+  Exchange-correlation energy:                                -41.03528706748395
+
+  DFT+U energy:                                                 0.07075541769828
+
+  Total energy:                                              -370.56739256489726
+
+  Integrated spin density:                                         -0.0000000000
+  Integrated absolute spin density:                                 3.4864132448
+  Ideal and single determinant S**2 :                    0.000000       1.875052
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]           -370.567392648534621
+
+ Extrapolation method: GEXT_PROJ
+
+ Spin 1
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Spin 2
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Number of orbital functions:                                                 78
+ Number of independent orbital functions:                                     78
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 NoMix/Diag. 0.40E+00    0.4     0.00013972      -370.5673924265 -3.71E+02
+     2 Broy./Diag. 0.40E+00    0.6     0.00006762      -370.5673934602 -1.03E-06
+     3 Broy./Diag. 0.40E+00    0.6     0.00004953      -370.5673928423  6.18E-07
+     4 Broy./Diag. 0.40E+00    0.6     0.00003569      -370.5673925573  2.85E-07
+     5 Broy./Diag. 0.40E+00    0.6     0.00003407      -370.5673926484 -9.11E-08
+     6 Broy./Diag. 0.40E+00    0.6     0.00003982      -370.5673926618 -1.34E-08
+     7 Broy./Diag. 0.40E+00    0.6     0.00005385      -370.5673926551  6.75E-09
+     8 Broy./Diag. 0.40E+00    0.6     0.00002178      -370.5673926805 -2.54E-08
+     9 Broy./Diag. 0.40E+00    0.6     0.00000860      -370.5673935289 -8.48E-07
+    10 Broy./Diag. 0.40E+00    0.6     0.00000228      -370.5673919003  1.63E-06
+    11 Broy./Diag. 0.40E+00    0.6     0.00000144      -370.5673936549 -1.75E-06
+    12 Broy./Diag. 0.40E+00    0.7     0.00000055      -370.5673924686  1.19E-06
+
+  *** SCF run converged in    12 steps ***
+
+
+  Electronic density on regular grids:        -47.9999999996        0.0000000004
+  Core density on regular grids:               48.0000000000       -0.0000000000
+  Total charge density on r-space grids:        0.0000000004
+  Total charge density g-space grids:           0.0000000004
+
+  Overlap energy of the core charge distribution:               0.00000000000000
+  Self energy of the core charge distribution:               -605.33077149934945
+  Core Hamiltonian energy:                                    170.38527694737255
+  Hartree energy:                                             105.34263375132775
+  Exchange-correlation energy:                                -41.03528708703536
+
+  DFT+U energy:                                                 0.07075541907584
+
+  Total energy:                                              -370.56739246860872
+
+  Integrated spin density:                                          0.0000000000
+  Integrated absolute spin density:                                 3.4864133081
+  Ideal and single determinant S**2 :                    0.000000       1.875052
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]           -370.567392648533087
+
+ DEBUG| Atom    E(z + 0.0010)    E(z - 0.0010)     f(numerical)    f(analytical)
+ DEBUG|    2    -370.56739265    -370.56739265       0.00000000      -0.00000000
+
+ DEBUG| Atom  Coordinate   f(numerical)   f(analytical)   Difference   Error [%]
+ DEBUG|    2      x         -0.00000000     -0.00000000  -0.00000000           -
+ DEBUG|    2      y          0.00000000     -0.00000000  -0.00000000           -
+ DEBUG|    2      z          0.00000000     -0.00000000  -0.00000000           -
+
+ Extrapolation method: GEXT_PROJ
+
+ Spin 1
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Spin 2
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Number of orbital functions:                                                 78
+ Number of independent orbital functions:                                     78
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 NoMix/Diag. 0.40E+00    0.4     0.00008922      -370.5673924920 -3.71E+02
+     2 Broy./Diag. 0.40E+00    0.6     0.00007840      -370.5673927465 -2.54E-07
+     3 Broy./Diag. 0.40E+00    0.6     0.00002736      -370.5673936220 -8.76E-07
+     4 Broy./Diag. 0.40E+00    0.6     0.00001950      -370.5673924956  1.13E-06
+     5 Broy./Diag. 0.40E+00    0.7     0.00001359      -370.5673926723 -1.77E-07
+     6 Broy./Diag. 0.40E+00    0.6     0.00001133      -370.5673922254  4.47E-07
+     7 Broy./Diag. 0.40E+00    0.6     0.00001160      -370.5673929159 -6.90E-07
+     8 Broy./Diag. 0.40E+00    0.7     0.00002352      -370.5673923004  6.15E-07
+     9 Broy./Diag. 0.40E+00    0.6     0.00001488      -370.5673926002 -3.00E-07
+    10 Broy./Diag. 0.40E+00    0.6     0.00000619      -370.5673922027  3.98E-07
+    11 Broy./Diag. 0.40E+00    0.6     0.00000200      -370.5673930412 -8.39E-07
+    12 Broy./Diag. 0.40E+00    0.7     0.00000052      -370.5673915064  1.53E-06
+
+  *** SCF run converged in    12 steps ***
+
+
+  Electronic density on regular grids:        -47.9999999996        0.0000000004
+  Core density on regular grids:               48.0000000000       -0.0000000000
+  Total charge density on r-space grids:        0.0000000004
+  Total charge density g-space grids:           0.0000000004
+
+  Overlap energy of the core charge distribution:               0.00000000000000
+  Self energy of the core charge distribution:               -605.33077149934945
+  Core Hamiltonian energy:                                    170.38527759880174
+  Hartree energy:                                             105.34263401263017
+  Exchange-correlation energy:                                -41.03528704581695
+
+  DFT+U energy:                                                 0.07075542731600
+
+  Total energy:                                              -370.56739150641852
+
+  Integrated spin density:                                         -0.0000000000
+  Integrated absolute spin density:                                 3.4864142686
+  Ideal and single determinant S**2 :                    0.000000       1.875052
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]           -370.567392610159573
+
+ Extrapolation method: GEXT_PROJ
+
+ Spin 1
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Spin 2
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Number of orbital functions:                                                 78
+ Number of independent orbital functions:                                     78
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 NoMix/Diag. 0.40E+00    0.4     0.00096777      -370.5673705146 -3.71E+02
+     2 Broy./Diag. 0.40E+00    0.7     0.00008512      -370.5673849838 -1.45E-05
+     3 Broy./Diag. 0.40E+00    0.6     0.00005006      -370.5673849543  2.94E-08
+     4 Broy./Diag. 0.40E+00    0.6     0.00002665      -370.5674050388 -2.01E-05
+     5 Broy./Diag. 0.40E+00    0.6     0.00000583      -370.5673924115  1.26E-05
+     6 Broy./Diag. 0.40E+00    0.6     0.00000291      -370.5673933376 -9.26E-07
+     7 Broy./Diag. 0.40E+00    0.6     0.00000255      -370.5673919077  1.43E-06
+     8 Broy./Diag. 0.40E+00    0.7     0.00000220      -370.5673934066 -1.50E-06
+     9 Broy./Diag. 0.40E+00    0.6     0.00000192      -370.5673925058  9.01E-07
+    10 Broy./Diag. 0.40E+00    0.6     0.00000154      -370.5673929953 -4.90E-07
+    11 Broy./Diag. 0.40E+00    0.7     0.00000272      -370.5673919207  1.07E-06
+    12 Broy./Diag. 0.40E+00    0.7     0.00000264      -370.5673935058 -1.59E-06
+    13 Broy./Diag. 0.40E+00    0.7     0.00000203      -370.5673924232  1.08E-06
+    14 Broy./Diag. 0.40E+00    0.6     0.00000054      -370.5673925884 -1.65E-07
+
+  *** SCF run converged in    14 steps ***
+
+
+  Electronic density on regular grids:        -47.9999999996        0.0000000004
+  Core density on regular grids:               48.0000000000       -0.0000000000
+  Total charge density on r-space grids:        0.0000000004
+  Total charge density g-space grids:           0.0000000004
+
+  Overlap energy of the core charge distribution:               0.00000000000000
+  Self energy of the core charge distribution:               -605.33077149934945
+  Core Hamiltonian energy:                                    170.38527646195479
+  Hartree energy:                                             105.34263406015592
+  Exchange-correlation energy:                                -41.03528703792014
+
+  DFT+U energy:                                                 0.07075542671356
+
+  Total energy:                                              -370.56739258844533
+
+  Integrated spin density:                                         -0.0000000000
+  Integrated absolute spin density:                                 3.4864142411
+  Ideal and single determinant S**2 :                    0.000000       1.875052
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]           -370.567392610164745
+
+ DEBUG| Atom    E(x + 0.0010)    E(x - 0.0010)     f(numerical)    f(analytical)
+ DEBUG|    3    -370.56739261    -370.56739261      -0.00000000       0.00000003
+
+ Extrapolation method: GEXT_PROJ
+
+ Spin 1
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Spin 2
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Number of orbital functions:                                                 78
+ Number of independent orbital functions:                                     78
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 NoMix/Diag. 0.40E+00    0.4     0.00155271      -370.5673182024 -3.71E+02
+     2 Broy./Diag. 0.40E+00    0.6     0.00018781      -370.5673164068  1.80E-06
+     3 Broy./Diag. 0.40E+00    0.6     0.00013309      -370.5673876246 -7.12E-05
+     4 Broy./Diag. 0.40E+00    0.7     0.00005781      -370.5673967120 -9.09E-06
+     5 Broy./Diag. 0.40E+00    0.6     0.00000781      -370.5673933541  3.36E-06
+     6 Broy./Diag. 0.40E+00    0.6     0.00000532      -370.5673894104  3.94E-06
+     7 Broy./Diag. 0.40E+00    0.6     0.00000430      -370.5673922591 -2.85E-06
+     8 Broy./Diag. 0.40E+00    0.6     0.00000347      -370.5673930932 -8.34E-07
+     9 Broy./Diag. 0.40E+00    0.7     0.00000393      -370.5673926239  4.69E-07
+    10 Broy./Diag. 0.40E+00    0.6     0.00000278      -370.5673924522  1.72E-07
+    11 Broy./Diag. 0.40E+00    0.6     0.00000654      -370.5673928626 -4.10E-07
+    12 Broy./Diag. 0.40E+00    0.7     0.00000280      -370.5673922124  6.50E-07
+    13 Broy./Diag. 0.40E+00    0.7     0.00000226      -370.5673937698 -1.56E-06
+    14 Broy./Diag. 0.40E+00    0.6     0.00000077      -370.5673923760  1.39E-06
+
+  *** SCF run converged in    14 steps ***
+
+
+  Electronic density on regular grids:        -47.9999999996        0.0000000004
+  Core density on regular grids:               48.0000000000       -0.0000000000
+  Total charge density on r-space grids:        0.0000000004
+  Total charge density g-space grids:           0.0000000004
+
+  Overlap energy of the core charge distribution:               0.00000000000000
+  Self energy of the core charge distribution:               -605.33077149934945
+  Core Hamiltonian energy:                                    170.38527696031784
+  Hartree energy:                                             105.34263383276986
+  Exchange-correlation energy:                                -41.03528708698464
+
+  DFT+U energy:                                                 0.07075541722131
+
+  Total energy:                                              -370.56739237602505
+
+  Integrated spin density:                                         -0.0000000000
+  Integrated absolute spin density:                                 3.4864129925
+  Ideal and single determinant S**2 :                    0.000000       1.875052
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]           -370.567392646572500
+
+ Extrapolation method: GEXT_PROJ
+
+ Spin 1
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Spin 2
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Number of orbital functions:                                                 78
+ Number of independent orbital functions:                                     78
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 NoMix/Diag. 0.40E+00    0.4     0.00012377      -370.5673924367 -3.71E+02
+     2 Broy./Diag. 0.40E+00    0.6     0.00004922      -370.5673934297 -9.93E-07
+     3 Broy./Diag. 0.40E+00    0.7     0.00001871      -370.5673930666  3.63E-07
+     4 Broy./Diag. 0.40E+00    0.6     0.00000641      -370.5673925613  5.05E-07
+     5 Broy./Diag. 0.40E+00    0.6     0.00000125      -370.5673926588 -9.75E-08
+     6 Broy./Diag. 0.40E+00    0.6     0.00000034      -370.5673925540  1.05E-07
+
+  *** SCF run converged in     6 steps ***
+
+
+  Electronic density on regular grids:        -47.9999999996        0.0000000004
+  Core density on regular grids:               48.0000000000       -0.0000000000
+  Total charge density on r-space grids:        0.0000000004
+  Total charge density g-space grids:           0.0000000004
+
+  Overlap energy of the core charge distribution:               0.00000000000000
+  Self energy of the core charge distribution:               -605.33077149934945
+  Core Hamiltonian energy:                                    170.38527677875817
+  Hartree energy:                                             105.34263383529270
+  Exchange-correlation energy:                                -41.03528708613575
+
+  DFT+U energy:                                                 0.07075541747679
+
+  Total energy:                                              -370.56739255395752
+
+  Integrated spin density:                                         -0.0000000000
+  Integrated absolute spin density:                                 3.4864129985
+  Ideal and single determinant S**2 :                    0.000000       1.875052
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]           -370.567392646571193
+
+ DEBUG| Atom    E(y + 0.0010)    E(y - 0.0010)     f(numerical)    f(analytical)
+ DEBUG|    3    -370.56739265    -370.56739265       0.00000000       0.00000001
+
+ Extrapolation method: GEXT_PROJ
+
+ Spin 1
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Spin 2
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Number of orbital functions:                                                 78
+ Number of independent orbital functions:                                     78
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 NoMix/Diag. 0.40E+00    0.4     0.00009922      -370.5673925306 -3.71E+02
+     2 Broy./Diag. 0.40E+00    0.7     0.00004025      -370.5673929044 -3.74E-07
+     3 Broy./Diag. 0.40E+00    0.7     0.00001536      -370.5673929121 -7.68E-09
+     4 Broy./Diag. 0.40E+00    0.7     0.00000481      -370.5673925953  3.17E-07
+     5 Broy./Diag. 0.40E+00    0.7     0.00000126      -370.5673926590 -6.38E-08
+     6 Broy./Diag. 0.40E+00    0.6     0.00000035      -370.5673925835  7.56E-08
+
+  *** SCF run converged in     6 steps ***
+
+
+  Electronic density on regular grids:        -47.9999999996        0.0000000004
+  Core density on regular grids:               48.0000000000       -0.0000000000
+  Total charge density on r-space grids:        0.0000000004
+  Total charge density g-space grids:           0.0000000004
+
+  Overlap energy of the core charge distribution:               0.00000000000000
+  Self energy of the core charge distribution:               -605.33077149934945
+  Core Hamiltonian energy:                                    170.38527674735218
+  Hartree energy:                                             105.34263383800170
+  Exchange-correlation energy:                                -41.03528708623389
+
+  DFT+U energy:                                                 0.07075541673942
+
+  Total energy:                                              -370.56739258349006
+
+  Integrated spin density:                                         -0.0000000000
+  Integrated absolute spin density:                                 3.4864130506
+  Ideal and single determinant S**2 :                    0.000000       1.875052
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]           -370.567392648846919
+
+ Extrapolation method: GEXT_PROJ
+
+ Spin 1
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Spin 2
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Number of orbital functions:                                                 78
+ Number of independent orbital functions:                                     78
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 NoMix/Diag. 0.40E+00    0.4     0.00011674      -370.5673924427 -3.71E+02
+     2 Broy./Diag. 0.40E+00    0.7     0.00002778      -370.5673942575 -1.81E-06
+     3 Broy./Diag. 0.40E+00    0.6     0.00001368      -370.5673931267  1.13E-06
+     4 Broy./Diag. 0.40E+00    0.6     0.00000630      -370.5673924710  6.56E-07
+     5 Broy./Diag. 0.40E+00    0.7     0.00000149      -370.5673926442 -1.73E-07
+     6 Broy./Diag. 0.40E+00    0.6     0.00000036      -370.5673926044  3.98E-08
+
+  *** SCF run converged in     6 steps ***
+
+
+  Electronic density on regular grids:        -47.9999999996        0.0000000004
+  Core density on regular grids:               48.0000000000       -0.0000000000
+  Total charge density on r-space grids:        0.0000000004
+  Total charge density g-space grids:           0.0000000004
+
+  Overlap energy of the core charge distribution:               0.00000000000000
+  Self energy of the core charge distribution:               -605.33077149934945
+  Core Hamiltonian energy:                                    170.38527673376711
+  Hartree energy:                                             105.34263383180397
+  Exchange-correlation energy:                                -41.03528708737058
+
+  DFT+U energy:                                                 0.07075541677560
+
+  Total energy:                                              -370.56739260437337
+
+  Integrated spin density:                                         -0.0000000000
+  Integrated absolute spin density:                                 3.4864130506
+  Ideal and single determinant S**2 :                    0.000000       1.875052
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]           -370.567392648848397
+
+ DEBUG| Atom    E(z + 0.0010)    E(z - 0.0010)     f(numerical)    f(analytical)
+ DEBUG|    3    -370.56739265    -370.56739265      -0.00000000       0.00000000
+
+ DEBUG| Atom  Coordinate   f(numerical)   f(analytical)   Difference   Error [%]
+ DEBUG|    3      x         -0.00000000      0.00000003   0.00000003           -
+ DEBUG|    3      y          0.00000000      0.00000001   0.00000001           -
+ DEBUG|    3      z         -0.00000000      0.00000000   0.00000001           -
+
+ Extrapolation method: GEXT_PROJ
+
+ Spin 1
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Spin 2
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Number of orbital functions:                                                 78
+ Number of independent orbital functions:                                     78
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 NoMix/Diag. 0.40E+00    0.4     0.00008717      -370.5673924763 -3.71E+02
+     2 Broy./Diag. 0.40E+00    0.7     0.00004606      -370.5673934395 -9.63E-07
+     3 Broy./Diag. 0.40E+00    0.6     0.00001748      -370.5673932815  1.58E-07
+     4 Broy./Diag. 0.40E+00    0.6     0.00000898      -370.5673925730  7.08E-07
+     5 Broy./Diag. 0.40E+00    0.6     0.00000592      -370.5673926683 -9.53E-08
+     6 Broy./Diag. 0.40E+00    0.6     0.00000396      -370.5673924423  2.26E-07
+     7 Broy./Diag. 0.40E+00    0.6     0.00000300      -370.5673927995 -3.57E-07
+     8 Broy./Diag. 0.40E+00    0.6     0.00000440      -370.5673924976  3.02E-07
+     9 Broy./Diag. 0.40E+00    0.6     0.00000306      -370.5673925863 -8.88E-08
+    10 Broy./Diag. 0.40E+00    0.7     0.00000260      -370.5673923598  2.27E-07
+    11 Broy./Diag. 0.40E+00    0.7     0.00000160      -370.5673929626 -6.03E-07
+    12 Broy./Diag. 0.40E+00    0.6     0.00000114      -370.5673916559  1.31E-06
+    13 Broy./Diag. 0.40E+00    0.7     0.00000090      -370.5673927913 -1.14E-06
+
+  *** SCF run converged in    13 steps ***
+
+
+  Electronic density on regular grids:        -47.9999999996        0.0000000004
+  Core density on regular grids:               48.0000000000       -0.0000000000
+  Total charge density on r-space grids:        0.0000000004
+  Total charge density g-space grids:           0.0000000004
+
+  Overlap energy of the core charge distribution:               0.00000000000000
+  Self energy of the core charge distribution:               -605.33077149934945
+  Core Hamiltonian energy:                                    170.38527629746213
+  Hartree energy:                                             105.34263399726967
+  Exchange-correlation energy:                                -41.03528701113419
+
+  DFT+U energy:                                                 0.07075542446709
+
+  Total energy:                                              -370.56739279128470
+
+  Integrated spin density:                                         -0.0000000000
+  Integrated absolute spin density:                                 3.4864133247
+  Ideal and single determinant S**2 :                    0.000000       1.875052
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]           -370.567392599519735
+
+ Extrapolation method: GEXT_PROJ
+
+ Spin 1
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Spin 2
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Number of orbital functions:                                                 78
+ Number of independent orbital functions:                                     78
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 NoMix/Diag. 0.40E+00    0.4     0.00010591      -370.5673923396 -3.71E+02
+     2 Broy./Diag. 0.40E+00    0.6     0.00009209      -370.5673942303 -1.89E-06
+     3 Broy./Diag. 0.40E+00    0.6     0.00003445      -370.5673935807  6.50E-07
+     4 Broy./Diag. 0.40E+00    0.7     0.00001767      -370.5673925694  1.01E-06
+     5 Broy./Diag. 0.40E+00    0.6     0.00001079      -370.5673927191 -1.50E-07
+     6 Broy./Diag. 0.40E+00    0.6     0.00000903      -370.5673923567  3.62E-07
+     7 Broy./Diag. 0.40E+00    0.6     0.00000859      -370.5673925480 -1.91E-07
+     8 Broy./Diag. 0.40E+00    0.7     0.00000433      -370.5673911339  1.41E-06
+     9 Broy./Diag. 0.40E+00    0.6     0.00000533      -370.5673948389 -3.70E-06
+    10 Broy./Diag. 0.40E+00    0.7     0.00000477      -370.5673898712  4.97E-06
+    11 Broy./Diag. 0.40E+00    0.6     0.00000391      -370.5673931073 -3.24E-06
+    12 Broy./Diag. 0.40E+00    0.6     0.00000169      -370.5673924889  6.18E-07
+    13 Broy./Diag. 0.40E+00    0.6     0.00000125      -370.5673927320 -2.43E-07
+    14 Broy./Diag. 0.40E+00    0.6     0.00000037      -370.5673925431  1.89E-07
+
+  *** SCF run converged in    14 steps ***
+
+
+  Electronic density on regular grids:        -47.9999999996        0.0000000004
+  Core density on regular grids:               48.0000000000       -0.0000000000
+  Total charge density on r-space grids:        0.0000000004
+  Total charge density g-space grids:           0.0000000004
+
+  Overlap energy of the core charge distribution:               0.00000000000000
+  Self energy of the core charge distribution:               -605.33077149934945
+  Core Hamiltonian energy:                                    170.38527656035367
+  Hartree energy:                                             105.34263398447862
+  Exchange-correlation energy:                                -41.03528701322767
+
+  DFT+U energy:                                                 0.07075542466093
+
+  Total energy:                                              -370.56739254308388
+
+  Integrated spin density:                                          0.0000000000
+  Integrated absolute spin density:                                 3.4864133341
+  Ideal and single determinant S**2 :                    0.000000       1.875052
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]           -370.567392599521270
+
+ DEBUG| Atom    E(x + 0.0010)    E(x - 0.0010)     f(numerical)    f(analytical)
+ DEBUG|    4    -370.56739260    -370.56739260      -0.00000000       0.00000000
+
+ Extrapolation method: GEXT_PROJ
+
+ Spin 1
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Spin 2
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Number of orbital functions:                                                 78
+ Number of independent orbital functions:                                     78
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 NoMix/Diag. 0.40E+00    0.4     0.00006960      -370.5673925278 -3.71E+02
+     2 Broy./Diag. 0.40E+00    0.6     0.00004938      -370.5673933285 -8.01E-07
+     3 Broy./Diag. 0.40E+00    0.6     0.00001945      -370.5673925650  7.64E-07
+     4 Broy./Diag. 0.40E+00    0.6     0.00001038      -370.5673926463 -8.12E-08
+     5 Broy./Diag. 0.40E+00    0.6     0.00000768      -370.5673926492 -2.95E-09
+     6 Broy./Diag. 0.40E+00    0.6     0.00000643      -370.5673926166  3.26E-08
+     7 Broy./Diag. 0.40E+00    0.7     0.00000914      -370.5673926304 -1.38E-08
+     8 Broy./Diag. 0.40E+00    0.7     0.00000701      -370.5673925963  3.41E-08
+     9 Broy./Diag. 0.40E+00    0.6     0.00000881      -370.5673929154 -3.19E-07
+    10 Broy./Diag. 0.40E+00    0.6     0.00000372      -370.5673919069  1.01E-06
+    11 Broy./Diag. 0.40E+00    0.7     0.00000251      -370.5673943315 -2.42E-06
+    12 Broy./Diag. 0.40E+00    0.6     0.00000154      -370.5673922905  2.04E-06
+    13 Broy./Diag. 0.40E+00    0.6     0.00000068      -370.5673928641 -5.74E-07
+
+  *** SCF run converged in    13 steps ***
+
+
+  Electronic density on regular grids:        -47.9999999996        0.0000000004
+  Core density on regular grids:               48.0000000000       -0.0000000000
+  Total charge density on r-space grids:        0.0000000004
+  Total charge density g-space grids:           0.0000000004
+
+  Overlap energy of the core charge distribution:               0.00000000000000
+  Self energy of the core charge distribution:               -605.33077149934945
+  Core Hamiltonian energy:                                    170.38527633762311
+  Hartree energy:                                             105.34263393434411
+  Exchange-correlation energy:                                -41.03528705414616
+
+  DFT+U energy:                                                 0.07075541740047
+
+  Total energy:                                              -370.56739286412795
+
+  Integrated spin density:                                          0.0000000000
+  Integrated absolute spin density:                                 3.4864130596
+  Ideal and single determinant S**2 :                    0.000000       1.875052
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]           -370.567392645649647
+
+ Extrapolation method: GEXT_PROJ
+
+ Spin 1
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Spin 2
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Number of orbital functions:                                                 78
+ Number of independent orbital functions:                                     78
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 NoMix/Diag. 0.40E+00    0.4     0.00014177      -370.5673924244 -3.71E+02
+     2 Broy./Diag. 0.40E+00    0.7     0.00003914      -370.5673938245 -1.40E-06
+     3 Broy./Diag. 0.40E+00    0.7     0.00003064      -370.5673924843  1.34E-06
+     4 Broy./Diag. 0.40E+00    0.6     0.00002392      -370.5673927012 -2.17E-07
+     5 Broy./Diag. 0.40E+00    0.7     0.00002383      -370.5673926271  7.40E-08
+     6 Broy./Diag. 0.40E+00    0.6     0.00002515      -370.5673926672 -4.01E-08
+     7 Broy./Diag. 0.40E+00    0.6     0.00004420      -370.5673926159  5.13E-08
+     8 Broy./Diag. 0.40E+00    0.6     0.00001914      -370.5673926505 -3.46E-08
+     9 Broy./Diag. 0.40E+00    0.6     0.00000976      -370.5673925488  1.02E-07
+    10 Broy./Diag. 0.40E+00    0.6     0.00000306      -370.5673926898 -1.41E-07
+    11 Broy./Diag. 0.40E+00    0.6     0.00000078      -370.5673922297  4.60E-07
+
+  *** SCF run converged in    11 steps ***
+
+
+  Electronic density on regular grids:        -47.9999999996        0.0000000004
+  Core density on regular grids:               48.0000000000       -0.0000000000
+  Total charge density on r-space grids:        0.0000000004
+  Total charge density g-space grids:           0.0000000004
+
+  Overlap energy of the core charge distribution:               0.00000000000000
+  Self energy of the core charge distribution:               -605.33077149934945
+  Core Hamiltonian energy:                                    170.38527720869340
+  Hartree energy:                                             105.34263372963215
+  Exchange-correlation energy:                                -41.03528708858617
+
+  DFT+U energy:                                                 0.07075541992938
+
+  Total energy:                                              -370.56739222968071
+
+  Integrated spin density:                                          0.0000000000
+  Integrated absolute spin density:                                 3.4864131703
+  Ideal and single determinant S**2 :                    0.000000       1.875052
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]           -370.567392645651523
+
+ DEBUG| Atom    E(y + 0.0010)    E(y - 0.0010)     f(numerical)    f(analytical)
+ DEBUG|    4    -370.56739265    -370.56739265      -0.00000000       0.00000000
+
+ Extrapolation method: GEXT_PROJ
+
+ Spin 1
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Spin 2
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Number of orbital functions:                                                 78
+ Number of independent orbital functions:                                     78
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 NoMix/Diag. 0.40E+00    0.4     0.00011243      -370.5673925254 -3.71E+02
+     2 Broy./Diag. 0.40E+00    0.6     0.00003476      -370.5673922867  2.39E-07
+     3 Broy./Diag. 0.40E+00    0.6     0.00002314      -370.5673935140 -1.23E-06
+     4 Broy./Diag. 0.40E+00    0.6     0.00001677      -370.5673924824  1.03E-06
+     5 Broy./Diag. 0.40E+00    0.6     0.00001465      -370.5673926726 -1.90E-07
+     6 Broy./Diag. 0.40E+00    0.7     0.00001386      -370.5673925972  7.54E-08
+     7 Broy./Diag. 0.40E+00    0.7     0.00002806      -370.5673926272 -3.01E-08
+     8 Broy./Diag. 0.40E+00    0.6     0.00001067      -370.5673924094  2.18E-07
+     9 Broy./Diag. 0.40E+00    0.6     0.00000691      -370.5673957839 -3.37E-06
+    10 Broy./Diag. 0.40E+00    0.6     0.00000204      -370.5673903182  5.47E-06
+    11 Broy./Diag. 0.40E+00    0.6     0.00000132      -370.5673932748 -2.96E-06
+    12 Broy./Diag. 0.40E+00    0.6     0.00000040      -370.5673925057  7.69E-07
+
+  *** SCF run converged in    12 steps ***
+
+
+  Electronic density on regular grids:        -47.9999999996        0.0000000004
+  Core density on regular grids:               48.0000000000       -0.0000000000
+  Total charge density on r-space grids:        0.0000000004
+  Total charge density g-space grids:           0.0000000004
+
+  Overlap energy of the core charge distribution:               0.00000000000000
+  Self energy of the core charge distribution:               -605.33077149934945
+  Core Hamiltonian energy:                                    170.38527679822053
+  Hartree energy:                                             105.34263384819920
+  Exchange-correlation energy:                                -41.03528707069895
+
+  DFT+U energy:                                                 0.07075541794198
+
+  Total energy:                                              -370.56739250568671
+
+  Integrated spin density:                                          0.0000000000
+  Integrated absolute spin density:                                 3.4864132557
+  Ideal and single determinant S**2 :                    0.000000       1.875052
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]           -370.567392648534565
+
+ Extrapolation method: GEXT_PROJ
+
+ Spin 1
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Spin 2
+
+ Number of electrons:                                                         24
+ Number of occupied orbitals:                                                 24
+ Number of molecular orbitals:                                                34
+
+ Number of orbital functions:                                                 78
+ Number of independent orbital functions:                                     78
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 NoMix/Diag. 0.40E+00    0.4     0.00013972      -370.5673924265 -3.71E+02
+     2 Broy./Diag. 0.40E+00    0.6     0.00006761      -370.5673935350 -1.11E-06
+     3 Broy./Diag. 0.40E+00    0.6     0.00004952      -370.5673928712  6.64E-07
+     4 Broy./Diag. 0.40E+00    0.7     0.00003568      -370.5673925404  3.31E-07
+     5 Broy./Diag. 0.40E+00    0.6     0.00003406      -370.5673926497 -1.09E-07
+     6 Broy./Diag. 0.40E+00    0.7     0.00003981      -370.5673926633 -1.36E-08
+     7 Broy./Diag. 0.40E+00    0.6     0.00005383      -370.5673926544  8.92E-09
+     8 Broy./Diag. 0.40E+00    0.7     0.00002172      -370.5673926818 -2.74E-08
+     9 Broy./Diag. 0.40E+00    0.6     0.00000862      -370.5673936408 -9.59E-07
+    10 Broy./Diag. 0.40E+00    0.7     0.00000229      -370.5673918036  1.84E-06
+    11 Broy./Diag. 0.40E+00    0.7     0.00000150      -370.5673936328 -1.83E-06
+    12 Broy./Diag. 0.40E+00    0.6     0.00000054      -370.5673924639  1.17E-06
+
+  *** SCF run converged in    12 steps ***
+
+
+  Electronic density on regular grids:        -47.9999999996        0.0000000004
+  Core density on regular grids:               48.0000000000       -0.0000000000
+  Total charge density on r-space grids:        0.0000000004
+  Total charge density g-space grids:           0.0000000004
+
+  Overlap energy of the core charge distribution:               0.00000000000000
+  Self energy of the core charge distribution:               -605.33077149934945
+  Core Hamiltonian energy:                                    170.38527695984794
+  Hartree energy:                                             105.34263374459832
+  Exchange-correlation energy:                                -41.03528708817323
+
+  DFT+U energy:                                                 0.07075541915504
+
+  Total energy:                                              -370.56739246392141
+
+  Integrated spin density:                                         -0.0000000000
+  Integrated absolute spin density:                                 3.4864133116
+  Ideal and single determinant S**2 :                    0.000000       1.875052
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]           -370.567392648533257
+
+ DEBUG| Atom    E(z + 0.0010)    E(z - 0.0010)     f(numerical)    f(analytical)
+ DEBUG|    4    -370.56739265    -370.56739265       0.00000000       0.00000000
+
+ DEBUG| Atom  Coordinate   f(numerical)   f(analytical)   Difference   Error [%]
+ DEBUG|    4      x         -0.00000000      0.00000000   0.00000000           -
+ DEBUG|    4      y         -0.00000000      0.00000000   0.00000000           -
+ DEBUG|    4      z          0.00000000      0.00000000   0.00000000           -
+
+ DEBUG|======================== BEGIN OF SUMMARY ===============================
+ DEBUG| Atom  Coordinate   f(numerical)   f(analytical)   Difference   Error [%]
+ DEBUG|    1      x          0.00000000     -0.00000003  -0.00000003           -
+ DEBUG|    1      y          0.00000000     -0.00000001  -0.00000001           -
+ DEBUG|    1      z         -0.00000000     -0.00000001  -0.00000001           -
+ DEBUG|    2      x         -0.00000000     -0.00000000  -0.00000000           -
+ DEBUG|    2      y          0.00000000     -0.00000000  -0.00000000           -
+ DEBUG|    2      z          0.00000000     -0.00000000  -0.00000000           -
+ DEBUG|    3      x         -0.00000000      0.00000003   0.00000003           -
+ DEBUG|    3      y          0.00000000      0.00000001   0.00000001           -
+ DEBUG|    3      z         -0.00000000      0.00000000   0.00000001           -
+ DEBUG|    4      x         -0.00000000      0.00000000   0.00000000           -
+ DEBUG|    4      y         -0.00000000      0.00000000   0.00000000           -
+ DEBUG|    4      z          0.00000000      0.00000000   0.00000000           -
+ DEBUG| Sum of differences:                               0.00000011        0.00
+ DEBUG|======================== END OF SUMMARY =================================
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                DBCSR STATISTICS                             -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ COUNTER                                    TOTAL       BLAS       SMM       ACC
+ flops inhomo. stacks                           0       0.0%      0.0%      0.0%
+ flops total                         0.000000E+00       0.0%      0.0%      0.0%
+ flops max/rank                      0.000000E+00       0.0%      0.0%      0.0%
+ matmuls inhomo. stacks                         0       0.0%      0.0%      0.0%
+ matmuls total                                  0       0.0%      0.0%      0.0%
+ number of processed stacks                     0       0.0%      0.0%      0.0%
+ average stack size                                     0.0       0.0       0.0
+ marketing flops                     0.000000E+00
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                      DBCSR MESSAGE PASSING PERFORMANCE                      -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ ROUTINE             CALLS      AVE VOLUME [Bytes]
+ MP_Bcast                1                     12.
+ MP_Allreduce           19                     21.
+ -------------------------------------------------------------------------------
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                GRID STATISTICS                              -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ LP    KERNEL             BACKEND                              COUNT     PERCENT
+ 6     collocate general  CPU                                4499520      23.62%
+ 6     integrate general  CPU                                4488744      23.56%
+ 5     collocate general  CPU                                3438624      18.05%
+ 5     integrate general  CPU                                3428372      18.00%
+ 4     collocate general  CPU                                1587216       8.33%
+ 4     integrate general  CPU                                1581064       8.30%
+ 7     integrate general  CPU                                  11796       0.06%
+ 9     integrate general  CPU                                   8720       0.05%
+ 8     integrate general  CPU                                   6664       0.03%
+ 0     collocate general  CPU                                    180       0.00%
+ 1     integrate general  CPU                                      4       0.00%
+ 3     integrate general  CPU                                      4       0.00%
+ -------------------------------------------------------------------------------
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                             FFT TIMING REPORT                               -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ ROUTINE                          CALLS           SELF TIME          TOTAL TIME
+                                          AVERAGE   MAXIMUM   AVERAGE   MAXIMUM
+ library                          36170     0.000     0.000     5.711     5.736
+ 2d_local                         17925     0.026     0.026     4.070     4.084
+ 2d_l_bw_o_72_72_12                6528     2.587     2.595     2.587     2.595
+ 1d_local                         17925     0.021     0.021     1.640     1.653
+ 2d_l_fw_o_72_72_12                5205     1.249     1.256     1.249     1.256
+ 1d_l_bw_o_72_864                  6528     0.780     0.787     0.780     0.787
+ 1d_l_fw_o_72_864                  5205     0.732     0.741     0.732     0.741
+ 2d_l_bw_o_40_40_7                 1032     0.071     0.106     0.071     0.106
+ 2d_l_fw_o_40_40_7                 1032     0.027     0.040     0.027     0.040
+ 1d_l_bw_o_40_267                  1032     0.018     0.040     0.018     0.040
+ 1d_l_fw_o_40_267                  1032     0.013     0.027     0.013     0.027
+ 2d_l_bw_o_24_24_4                 1032     0.027     0.027     0.027     0.027
+ 2d_l_fw_o_24_24_4                 1032     0.015     0.015     0.015     0.015
+ 2d_l_bw_o_15_15_3                 1032     0.006     0.013     0.006     0.013
+ 1d_l_fw_o_24_97                   1032     0.002     0.013     0.002     0.013
+ 1d_l_bw_o_24_97                   1032     0.002     0.012     0.002     0.012
+ 2d_l_fw_o_15_15_3                 1032     0.006     0.012     0.006     0.012
+ 1d_l_bw_o_15_39                   1032     0.002     0.010     0.002     0.010
+ 1d_l_fw_o_15_39                   1032     0.001     0.008     0.001     0.008
+ register_2d_local                  160     0.000     0.000     0.000     0.000
+ register_2d_l_fw_o_72_72_12         20     0.000     0.000     0.000     0.000
+ register_1d_local                  160     0.000     0.000     0.000     0.000
+ register_2d_l_fw_o_40_40_7          20     0.000     0.000     0.000     0.000
+ register_1d_l_fw_o_72_864           20     0.000     0.000     0.000     0.000
+ register_1d_l_fw_o_40_267           20     0.000     0.000     0.000     0.000
+ register_2d_l_bw_o_40_40_7          20     0.000     0.000     0.000     0.000
+ register_2d_l_fw_o_24_24_4          20     0.000     0.000     0.000     0.000
+ register_1d_l_bw_o_40_267           20     0.000     0.000     0.000     0.000
+ register_2d_l_fw_o_15_15_3          20     0.000     0.000     0.000     0.000
+ register_1d_l_fw_o_24_97            20     0.000     0.000     0.000     0.000
+ register_1d_l_fw_o_15_39            20     0.000     0.000     0.000     0.000
+ register_2d_l_bw_o_72_72_12         20     0.000     0.000     0.000     0.000
+ register_1d_l_bw_o_24_97            20     0.000     0.000     0.000     0.000
+ register_2d_l_bw_o_15_15_3          20     0.000     0.000     0.000     0.000
+ register_1d_l_bw_o_15_39            20     0.000     0.000     0.000     0.000
+ register_2d_l_bw_o_24_24_4          20     0.000     0.000     0.000     0.000
+ register_1d_l_bw_o_72_864           20     0.000     0.000     0.000     0.000
+ -------------------------------------------------------------------------------
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                          OFFLOAD MEMPOOL STATISTICS                         -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ Memory consumption                Number of allocations  Used [MiB]  Size [MiB]
+ Host                                                  6           6           7
+ -------------------------------------------------------------------------------
+
+ MEMORY| Estimated peak process memory [MiB]                                 494
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                         MESSAGE PASSING PERFORMANCE                         -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+
+ ROUTINE             CALLS      AVE VOLUME [Bytes]
+ MP_Group               81
+ MP_Bcast            12609                   4832.
+ MP_Allreduce       441135                  19237.
+ MP_Sync                80
+ MP_Alltoall         20733                3026134.
+ MP_SendRecv         21897                 151072.
+ MP_ISendRecv        20650                 152941.
+ MP_Wait             20650
+ MP_comm_split           2
+ -------------------------------------------------------------------------------
+
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                           R E F E R E N C E S                               -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ 
+ CP2K version 2026.2 (Development Version), the CP2K developers group (2026).
+ CP2K is freely available from https://www.cp2k.org/ .
+ 
+ M. Iannuzzi, J. Wilhelm, F. Stein, A. Bussy, H. Elgabarty, D. Golze, A. Hehn, 
+ M. Graml, S. Marek, B. Sertcan Gökmen, C. Schran, H. Forbert, R. Z. 
+ Khaliullin, A. Kozhevnikov, M. Taillefumier, R. Meli, V. V. Rybkin, M. Brehm, 
+ R. Schade, O. Schütt, J. V. Pototschnig, H. Mirhosseini, A. Knüpfer, D. Marx, 
+ M. Krack, J. Hutter, T. D. Kühne.
+ J. Phys. Chem. B 130, 1237-1310 (2026).
+ The CP2K Program Package Made Simple.
+ https://doi.org/10.1021/acs.jpcb.5c05851
+
+ T. D. Kühne, M. Iannuzzi, M. Del Ben, V. V. Rybkin, P. Seewald, F. Stein, T. 
+ Laino, R. Z. Khaliullin, O. Schütt, F. Schiffmann, D. Golze, J. Wilhelm, S. 
+ Chulkov, M. H. Bani-Hashemian, V. Weber, U. Borstnik, M. Taillefumier, A. S. 
+ Jakobovits, A. Lazzaro, H. Pabst, T. Müller, R. Schade, M. Guidon, S. 
+ Andermatt, N. Holmberg, G. K. Schenter, A. Hehn, A. Bussy, F. Belleflamme, G. 
+ Tabacchi, A. Glöß, M. Lass, I. Bethune, C. J. Mundy, C. Plessl, M. Watkins, 
+ J. VandeVondele, M. Krack, J. Hutter.
+ J. Chem. Phys. 152, 194103 (2020).
+ CP2K: An electronic structure and molecular dynamics software package - 
+ Quickstep: Efficient and accurate electronic structure calculations.
+ https://doi.org/10.1063/5.0007045
+
+ O. Schuett, P. Messmer, J. Hutter, J. VandeVondele.
+ Electronic Structure Calculations on Graphics Processing Units, 173-190 (2016).
+ GPU-Accelerated Sparse Matrix-Matrix Multiplication for Linear Scaling Density 
+ Functional Theory.
+ https://doi.org/10.1002/9781118670712.ch8
+
+ A. Heinecke, G. Henry, M. Hutchinson, H. Pabst.
+ Proceedings of Intl. Supercomputing Conference, 981-991 (2016).
+ LIBXSMM: Accelerating Small Matrix Multiplications by Runtime Code Generation.
+ https://doi.org/10.1109/SC.2016.83
+
+ U. Borstnik, J. VandeVondele, V. Weber, J. Hutter.
+ Parallel Comput. 40, 47-58 (2014).
+ Sparse matrix multiplication: The distributed block-compressed sparse row 
+ library.
+ https://doi.org/10.1016/j.parco.2014.03.012
+
+ A. Marek, V. Blum, R. Johanni, V. Havu, B. Lang, T. Auckenthaler, A. Heinecke, 
+ H. Bungartz, H. Lederer.
+ J. Phys. Condens. Matter 26, 213201 (2014).
+ The ELPA library: scalable parallel eigenvalue solutions for electronic 
+ structure theory and computational science.
+ https://doi.org/10.1088/0953-8984/26/21/213201
+
+ J. VandeVondele, J. Hutter.
+ J. Chem. Phys. 127, 114105 (2007).
+ Gaussian basis sets for accurate calculations on molecular systems in gas and 
+ condensed phases.
+ https://doi.org/10.1063/1.2770708
+
+ J. VandeVondele, M. Krack, F. Mohamed, M. Parrinello, T. Chassaing, J. Hutter.
+ Comput. Phys. Commun. 167, 103-128 (2005).
+ QUICKSTEP: Fast and accurate density functional calculations using a mixed 
+ Gaussian and plane waves approach.
+ https://doi.org/10.1016/j.cpc.2004.12.014
+
+ M. Krack.
+ Theor. Chem. Acc. 114, 145-152 (2005).
+ Pseudopotentials for H to Kr optimized for gradient-corrected 
+ exchange-correlation functionals.
+ https://doi.org/10.1007/s00214-005-0655-y
+
+ C. Hartwigsen, S. Goedecker, J. Hutter.
+ Phys. Rev. B 58, 3641-3662 (1998).
+ Relativistic separable dual-space Gaussian pseudopotentials from H to Rn.
+ https://doi.org/10.1103/PhysRevB.58.3641
+
+ S. L. Dudarev, G. A. Botton, S. Y. Savrasov, C. J. Humphreys, A. P. Sutton.
+ Phys. Rev. B 57, 1505-1509 (1998).
+ Electron-energy-loss spectra and the structural stability of nickel oxide: An 
+ LSDA+U study.
+ https://doi.org/10.1103/PhysRevB.57.1505
+
+ G. Lippert, J. Hutter, M. Parrinello.
+ Mol. Phys. 92, 477-487 (1997).
+ A hybrid Gaussian and plane wave density functional scheme.
+ https://doi.org/10.1080/002689797170220
+
+ S. L. Dudarev, D. N. Manh, A. P. Sutton.
+ Philos. Mag. B 75, 613-628 (1997).
+ Effect of Mott-Hubbard correlations on the electronic structure and structural 
+ stability of uranium dioxide.
+ https://doi.org/10.1080/13642819708202343
+
+ S. Goedecker, M. Teter, J. Hutter.
+ Phys. Rev. B 54, 1703-1710 (1996).
+ Separable dual-space Gaussian pseudopotentials.
+ https://doi.org/10.1103/PhysRevB.54.1703
+
+ J. P. Perdew, K. Burke, M. Ernzerhof.
+ Phys. Rev. Lett. 77, 3865-3868 (1996).
+ Generalized gradient approximation made simple.
+ https://doi.org/10.1103/PhysRevLett.77.3865
+
+ C.-L. Fu, K.-M. Ho.
+ Phys. Rev. B 28, 5480-5486 (1983).
+ First-principles calculation of the equilibrium ground-state properties of 
+ transition metals: Applications to Nb and Mo.
+ https://doi.org/10.1103/PhysRevB.28.5480
+
+ C. G. Broyden.
+ Math. Comput. 19, 577-593 (1965).
+ A class of methods for solving nonlinear simultaneous equations.
+ https://doi.org/10.1090/S0025-5718-1965-0198670-6
+
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                T I M I N G                                  -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ SUBROUTINE                       CALLS  ASD         SELF TIME        TOTAL TIME
+                                MAXIMUM       AVERAGE  MAXIMUM  AVERAGE  MAXIMUM
+ CP2K                                 1  1.0    0.012    0.013  337.960  337.962
+ qs_energies                         45  2.0    0.032    0.033  336.010  336.312
+ scf_env_do_scf                      45  3.0    0.001    0.001  296.481  296.483
+ scf_env_do_scf_inner_loop          471  4.0    0.152    0.163  296.480  296.481
+ qs_ks_update_qs_env                514  4.9    0.003    0.003  140.663  143.887
+ rebuild_ks_matrix                  516  5.9    0.002    0.002  137.666  140.908
+ qs_ks_build_kohn_sham_matrix       516  6.9    0.368    0.379  137.665  140.906
+ qs_rho_update_rho_low              516  5.3    0.003    0.003  124.055  124.249
+ calculate_rho_elec                1032  6.3    0.163    0.166  124.052  124.245
+ sum_up_and_integrate               516  7.9    0.016    0.016  119.686  122.240
+ integrate_v_rspace                1032  8.9    0.023    0.024  119.539  122.083
+ grid_integrate_task_list          1032  9.9  103.318  105.944  103.318  105.944
+ grid_collocate_task_list          1032  7.3  100.206  103.786  100.206  103.786
+ qs_scf_new_mos_kp                  471  5.0    0.003    0.004   41.779   43.029
+ do_general_diag_kp                 471  6.0    3.142    3.277   41.776   43.026
+ transfer_rs2pw                    4173  8.3    0.024    0.025   21.776   26.135
+ density_rs2pw                     1032  7.3    0.025    0.025   22.228   25.656
+ transfer_rs2pw_230                1077  9.2    0.745    0.772   21.167   25.545
+ mp_sendrecv_dv                   20865 10.3   20.730   25.058   20.730   25.058
+ fft_wrap_pw1pw2                  17925  9.8    0.122    0.124   22.143   23.855
+ kpoint_density_transform           517  7.1    0.026    0.052   23.108   23.156
+ kpoint_density_transform_batch     517  8.1    0.678    0.743   23.055   23.114
+ fft_wrap_pw1pw2_230              11733 10.9    0.825    0.845   20.385   22.120
+ fft3d_ps                         17925 11.8    7.777    7.838   18.850   20.522
+ init_scf_run                        45  3.0    0.029    0.030   17.987   18.298
+ scf_env_initial_rho_setup           45  4.0    0.006    0.006   16.419   16.420
+ wfi_extrapolate                     45  5.0    0.001    0.001   15.486   15.486
+ wfi_extrapolate_gext_proj_kp        44  6.0    0.250    0.254   15.485   15.485
+ qs_vxc_create                      516  7.9    0.005    0.006   15.169   15.170
+ xc_vxc_pw_create                   516  8.9    0.402    0.407   15.164   15.165
+ mp_alltoall_d11v                  2068  9.6    8.536   14.968    8.536   14.968
+ kpoint_operator_prepare            685  7.0    0.409    0.416   13.334   14.751
+ rs_gather_matrices                1032  9.9    0.175    0.478    7.590   14.672
+ kp_density_contract               5170  9.1   14.145   14.237   14.145   14.237
+ wfi_use_prev_wf_kp                  44  7.0    0.034    0.035   13.536   13.545
+ qs_forces                            2  2.0    0.001    0.001   13.207   13.208
+ mp_alltoall_z22v                 17925 13.8    9.155   10.757    9.155   10.757
+ potential_pw2rs                   1032  9.9    0.027    0.027    8.602   10.336
+ rskp_capture                      1201  8.0    4.423    5.078    9.123    9.175
+ yz_to_x                           8301 12.6    0.614    0.621    7.193    8.850
+ xc_rho_set_and_dset_create         516  9.9    1.083    1.089    8.390    8.401
+ qs_energies_init_hamiltonians       45  3.0    0.001    0.001    6.800    6.800
+ self_consistency_check             471  5.0    0.210    0.213    6.740    6.769
+ -------------------------------------------------------------------------------
+
+ The number of warnings for this run is : 0
+ 
+ -------------------------------------------------------------------------------
+  **** **** ******  **  PROGRAM ENDED AT                 2026-12-05 04:27:11.501
+ ***** ** ***  *** **   PROGRAM RAN ON                                     linux
+ **    ****   ******    PROGRAM RAN BY                                      root
+ ***** **    ** ** **   PROGRAM PROCESS ID                                640312
+  **** **  *******  **  PROGRAM STOPPED IN       /root/CP2K/test/NiO-AFMII-4atom
